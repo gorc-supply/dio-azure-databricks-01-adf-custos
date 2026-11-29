@@ -37,7 +37,7 @@ O budget do grupo manda e-mail direto **e** aciona o Action Group (`contactGroup
 
 ## 7. Identidade dos commits
 
-O `user.email` global do Git desta máquina é um Gmail pessoal. Como o repositório é público e o prompt proíbe e-mail em material versionado, configurei **só neste repositório** o e-mail noreply do GitHub (`<id>+gorc-supply@users.noreply.github.com`). Nada foi alterado na configuração global.
+O `user.email` global do Git desta máquina é um Gmail pessoal. Como o repositório é público e o prompt proíbe e-mail em material versionado, configurei **só neste repositório** o e-mail noreply do GitHub (formato `ID+usuário`, no domínio `users.noreply.github.com`). Nada foi alterado na configuração global.
 
 ## 8. Nome globalmente único do Data Factory
 

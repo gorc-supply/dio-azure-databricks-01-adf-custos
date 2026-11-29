@@ -1,0 +1,26 @@
+﻿# Preços consultados na Azure Retail Prices API (pública, sem autenticação)
+# Data da consulta: 2026-11-29 | região: brazilsouth | tipo: Consumption
+# https://prices.azure.com/api/retail/prices
+
+Azure Data Factory v2  | Cloud Data Movement                    | 1 Hour   | BRL 1,3440 | a partir de 0,0
+Azure Data Factory v2  | Cloud External Pipeline Activity       | 1 Hour   | BRL 0,0013 | a partir de 0,0
+Azure Data Factory v2  | Cloud Monitoring Operations            | 50K      | BRL 1,3440 | a partir de 0,0
+Azure Data Factory v2  | Cloud Orchestration Activity Run       | 1K       | BRL 5,3758 | a partir de 0,0
+Azure Data Factory v2  | Cloud Pipeline Activity                | 1 Hour   | BRL 0,0269 | a partir de 0,0
+Azure Data Factory v2  | Cloud Read Write Operations            | 50K      | BRL 2,6879 | a partir de 0,0
+Azure Data Factory v2  | Inactive Pipeline                      | 1/Month  | BRL 4,3007 | a partir de 0,0
+Azure Data Factory v2  | Cloud Data Movement                    | 1 Hour   | USD 0,25 | a partir de 0,0
+Azure Data Factory v2  | Cloud External Pipeline Activity       | 1 Hour   | USD 0,00025 | a partir de 0,0
+Azure Data Factory v2  | Cloud Monitoring Operations            | 50K      | USD 0,25 | a partir de 0,0
+Azure Data Factory v2  | Cloud Orchestration Activity Run       | 1K       | USD 1,0 | a partir de 0,0
+Azure Data Factory v2  | Cloud Pipeline Activity                | 1 Hour   | USD 0,005 | a partir de 0,0
+Azure Data Factory v2  | Cloud Read Write Operations            | 50K      | USD 0,5 | a partir de 0,0
+Azure Data Factory v2  | Inactive Pipeline                      | 1/Month  | USD 0,8 | a partir de 0,0
+Azure Monitor          | Alerts Metric Monitored                | 1/Month  | BRL 0,0 | a partir de 0,0
+Azure Monitor          | Alerts Metric Monitored                | 1/Month  | BRL 0,5376 | a partir de 10,0
+Azure Monitor          | Emails                                 | 1        | BRL 0,0 | a partir de 0,0
+Azure Monitor          | Emails                                 | 1        | BRL 0,0001 | a partir de 1000,0
+Azure Monitor          | Alerts Metric Monitored                | 1/Month  | USD 0,0 | a partir de 0,0
+Azure Monitor          | Alerts Metric Monitored                | 1/Month  | USD 0,1 | a partir de 10,0
+Azure Monitor          | Emails                                 | 1        | USD 0,0 | a partir de 0,0
+Azure Monitor          | Emails                                 | 1        | USD 0,00002 | a partir de 1000,0
