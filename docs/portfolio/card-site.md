@@ -6,7 +6,7 @@
 
 **Texto (≈ 60 palavras):**
 
-Primeiro desafio da série DIO Azure Databricks. Montei um Azure Data Factory numa assinatura Pay-As-You-Go sem crédito, então o projeto nasceu pelo custo: budget na assinatura antes de qualquer recurso, nomes no padrão CAF, tags com data de expiração, alerta e dashboard em templates ARM, e scripts de Cloud Shell que criam e apagam tudo no mesmo dia, por centavos.
+Primeiro desafio da série DIO Azure Databricks. Montei um Azure Data Factory numa conta de avaliação gratuita, tratando o crédito como dinheiro de verdade, então o projeto nasceu pelo custo: budget na assinatura antes de qualquer recurso, nomes no padrão CAF, tags com data de expiração, alerta e dashboard em templates ARM, e scripts de Cloud Shell que criam e apagam tudo no mesmo dia, por centavos de crédito.
 
 **Link:** https://github.com/gorc-supply/dio-azure-databricks-01-adf-custos
 

@@ -11,7 +11,8 @@
 | `gh auth status` | logado como `gorc-supply`, escopos `repo` e `workflow` |
 | `az` (Azure CLI) | **não instalado** nesta máquina (nem no PATH, nem nos caminhos padrão do MSI) |
 | `az account show` | impossível rodar → assinatura, `state`, moeda e providers **não verificados por CLI** |
-| Moeda de cobrança | R$ (BRL), conforme informado no histórico da conta; confirmação por CLI fica pendente |
+| Moeda de cobrança | R$ (BRL); confirmada depois pelos budgets |
+| Tipo de assinatura | registrado aqui como Pay-As-You-Go sem crédito; **corrigido no [ADR-003](ADR-003-tipo-de-assinatura.md)**: é uma avaliação gratuita com crédito e limite de gastos |
 | Python local | não instalado (alias da Microsoft Store) |
 
 ## Decisão

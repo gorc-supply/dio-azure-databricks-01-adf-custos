@@ -52,6 +52,7 @@ Todas registradas em [docs/decisions/](docs/decisions/):
 - [ADR-000](docs/decisions/ADR-000-plano.md) — seguir offline sem instalar o Azure CLI por conta própria (superado: o CLI foi instalado e a execução real foi feita)
 - [ADR-001](docs/decisions/ADR-001-regiao.md) — Brazil South, código `brs`; `glb` para recursos globais
 - [ADR-002](docs/decisions/ADR-002-decisoes-tecnicas.md) — nome do repo, dashboard dentro do `monitoring.json`, apiVersions, idempotência da data dos budgets, budget do grupo notificando o Action Group, alerta sem dimensão, **e-mail noreply do GitHub nos commits** (o e-mail global do Git é um Gmail pessoal), nome do ADF
+- [ADR-003](docs/decisions/ADR-003-tipo-de-assinatura.md) — correção: a assinatura é avaliação gratuita (crédito e limite de gastos), não Pay-As-You-Go; budgets e limpeza mantidos como boa prática; nunca clicar em "Atualizar"
 
 ## Repositório
 

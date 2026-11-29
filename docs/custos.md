@@ -1,6 +1,6 @@
 # Custos: como o Data Factory cobra e quanto este desafio custa
 
-Preços consultados em 29/11/2026 na [Azure Retail Prices API](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices) (região Brazil South, moeda BRL e USD), que é a mesma fonte da [página oficial de preços do Data Factory](https://azure.microsoft.com/pricing/details/data-factory/data-pipeline/). A saída bruta está em [`evidencias/precos-retail-api.txt`](../evidencias/precos-retail-api.txt). Preço de varejo, sem impostos; a fatura em R$ pode variar com o câmbio usado pela Microsoft no mês.
+Preços consultados em 29/11/2026 na [Azure Retail Prices API](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices) (região Brazil South, moeda BRL e USD), que é a mesma fonte da [página oficial de preços do Data Factory](https://azure.microsoft.com/pricing/details/data-factory/data-pipeline/). A saída bruta está em [`evidencias/precos-retail-api.txt`](../evidencias/precos-retail-api.txt). Preço de varejo, sem impostos; o valor em R$ pode variar com o câmbio usado pela Microsoft no mês. Na minha conta (avaliação gratuita), esse consumo é abatido do crédito da avaliação, não cobrado no cartão.
 
 ## Como o ADF cobra
 
@@ -45,20 +45,23 @@ Com as 2 execuções extras que o prompt de prints pode usar, o total vai para c
 
 ## Os três tipos de assinatura que eu enfrentei
 
-| | Azure for Students | Avaliação gratuita | Pay-As-You-Go (a minha) |
-|---|---|---|---|
-| Crédito | US$ 100 por 12 meses | US$ 200 por 30 dias | nenhum |
-| Cartão | não pede | pede, para verificação | obrigatório, é a forma de pagamento |
-| Limite de gastos | sim: acabou o crédito, os recursos param | sim, até converter a conta | **não existe** |
-| Serviços gratuitos | conjunto próprio para estudantes | 12 meses + sempre gratuitos | 12 meses (novos clientes) + sempre gratuitos |
-| Por que não usei | o e-mail da UPE é conta corporativa do tenant da universidade e não é aceito direto; com conta pessoal + verificação acadêmica, a validação ficou em análise | "uma por cliente": a Microsoft já me via como cliente e ofereceu Pay-As-You-Go | — |
+| | Azure for Students | Avaliação gratuita (a minha) | Pay-As-You-Go (oferecido no upgrade) |
+| --- | --- | --- | --- |
+| Crédito | US$ 100 por 12 meses | cerca de US$ 200 por 30 dias (R$ 1.075,17 restantes no portal em 29/11/2026) | nenhum |
+| Cartão | não pede | pede, só para verificar identidade; sem upgrade, nada é cobrado | obrigatório, é a forma de pagamento |
+| Limite de gastos | sim: acabou o crédito, os recursos param | **sim**: acabou o crédito ou o prazo, os recursos são desativados até o upgrade | **não existe** |
+| Serviços gratuitos | conjunto próprio para estudantes | 12 meses + sempre gratuitos | 12 meses (continuam após o upgrade) + sempre gratuitos |
+| Situação | o e-mail da UPE é conta corporativa do tenant da universidade e não é aceito direto; com conta pessoal + verificação acadêmica, a validação ficou em análise | criada na primeira tentativa; a mensagem "uma por cliente" na segunda tentativa só dizia que ela já existia | não contratado: nunca cliquei em "Atualizar" |
 
-Os serviços gratuitos de 12 meses cobrem quantidades fixas de alguns serviços (VMs B1s, armazenamento, banco SQL etc.). O que passa da quantidade, ou o que não está na lista, é cobrado normalmente. Não consegui confirmar se o Data Factory aparece na lista de gratuitos da minha conta (a [página de serviços gratuitos](https://azure.microsoft.com/pricing/free-services/) carrega a lista por script); por isso tratei tudo como pago. A conferência fica como pendência no portal em **Assinatura > Serviços gratuitos**.
+Os serviços gratuitos de 12 meses cobrem quantidades fixas de alguns serviços (VMs B1s, armazenamento, banco SQL etc.). O que passa da quantidade, ou o que não está na lista, é cobrado normalmente. Não consegui confirmar se o Data Factory aparece na lista de gratuitos da minha conta (a [página de serviços gratuitos](https://azure.microsoft.com/pricing/free-services/) carrega a lista por script); por isso tratei tudo como consumo que sai do crédito. A conferência fica como pendência no portal em **Assinatura > Serviços gratuitos**.
 
-A diferença que mais importa é o limite de gastos. Nas duas primeiras, o pior cenário é o crédito acabar. No Pay-As-You-Go, o pior cenário é a fatura do cartão. O budget só avisa, não bloqueia.
+A diferença que mais importa é o limite de gastos. Na avaliação e no Students, o pior cenário é o crédito acabar e os recursos pararem. No Pay-As-You-Go, o pior cenário é a fatura do cartão, e o budget só avisa, não bloqueia. Hoje estou no primeiro caso; os budgets e a limpeza estão aqui como boa prática e como preparação para quando a conta virar paga.
 
-## Como não levar susto na fatura num Pay-As-You-Go
+Na prática, a avaliação também tem um custo: crédito queimado à toa é orçamento que falta no desafio do Databricks, e o prazo de 30 dias corre independente do uso.
 
+## Como não queimar o crédito nem levar susto depois do upgrade
+
+- [ ] **Nunca clicar em "Atualizar"** no aviso de upgrade do portal. Upgrade é decisão consciente, com budget já configurado.
 - [ ] **Budget na assinatura** criado antes de qualquer recurso (aqui: `budget-dio-dbx-sub-glb-000`, R$ 25/mês, permanente).
 - [ ] **Alertas em 50%, 80% e 100% do real e 100% do previsto**, para o e-mail que eu leio de verdade. O previsto é o mais útil: avisa antes de acontecer.
 - [ ] **Budget por grupo de recursos** para cada desafio (aqui: R$ 10), que morre junto com o grupo.

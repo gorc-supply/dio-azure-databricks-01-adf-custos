@@ -6,7 +6,7 @@ Em cada passo, o print correspondente está indicado entre colchetes (lista comp
 
 ## 1. Conferir a assinatura [01]
 
-**Assinaturas > Azure subscription 1 > Visão geral.** Confirmar status **Ativo**, plano **Plano do Azure** e o painel de serviços gratuitos. É aqui que dá para ver se ainda existe crédito (no meu caso, não existe).
+**Assinaturas > Azure subscription 1 > Visão geral.** Confirmar status **Ativo**, plano **Plano do Azure** e o painel de serviços gratuitos. É aqui que dá para ver o crédito restante da avaliação gratuita (R$ 1.075,17 quando conferi) e o aviso de upgrade para Pay-As-You-Go. **Não clique em "Atualizar"**: o upgrade remove o limite de gastos.
 
 Equivale a: `az account show --query "{nome:name, estado:state}" -o table`.
 
