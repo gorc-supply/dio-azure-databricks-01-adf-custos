@@ -1,0 +1,53 @@
+# 2026-11-29T14:15:10Z | gerado por 04_monitoring.sh (bloco de conferência regenerado após trocar a listagem de recursos; nada foi reimplantado) | saída sanitizada
+== Recursos no grupo ==
+Nome                                  Tipo                             Local
+------------------------------------  -------------------------------  -----------
+adf-dio-dbx-dev-brs-001               Microsoft.DataFactory/factories  brazilsouth
+dash-dio-dbx-dev-brs-001              Microsoft.Portal/dashboards      brazilsouth
+ag-dio-dbx-dev-glb-001                Microsoft.Insights/actiongroups  global
+alert-adf-falhas-dio-dbx-dev-brs-001  Microsoft.Insights/metricalerts  global
+
+== Alerta ==
+{
+  "ativo": true,
+  "criterio": "PipelineFailedRuns",
+  "janela": "PT5M",
+  "limite": 0.0,
+  "nome": "alert-adf-falhas-dio-dbx-dev-brs-001",
+  "operador": "GreaterThan",
+  "severidade": 2
+}
+
+== Budgets ==
+{
+  "gastoAtual": {
+    "amount": 0.0,
+    "unit": "BRL"
+  },
+  "inicio": "2026-11-01T00:00:00Z",
+  "limites": [
+    50.0,
+    80.0,
+    100.0,
+    100.0
+  ],
+  "nome": "budget-dio-dbx-dev-brs-001",
+  "periodo": "Monthly",
+  "valor": 10.0
+}
+{
+  "gastoAtual": {
+    "amount": 0.0,
+    "unit": "BRL"
+  },
+  "inicio": "2026-11-01T00:00:00Z",
+  "limites": [
+    50.0,
+    80.0,
+    100.0,
+    100.0
+  ],
+  "nome": "budget-dio-dbx-sub-glb-000",
+  "periodo": "Monthly",
+  "valor": 25.0
+}

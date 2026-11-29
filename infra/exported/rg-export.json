@@ -1,0 +1,269 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "actionGroups_ag_dio_dbx_dev_glb_001_name": {
+      "type": "String"
+    },
+    "dashboards_dash_dio_dbx_dev_brs_001_name": {
+      "type": "String"
+    },
+    "factories_adf_dio_dbx_dev_brs_001_externalid": {
+      "type": "String"
+    },
+    "metricAlerts_alert_adf_falhas_dio_dbx_dev_brs_001_name": {
+      "type": "String"
+    }
+  },
+  "resources": [
+    {
+      "apiVersion": "2024-10-01-preview",
+      "location": "Global",
+      "name": "[parameters('actionGroups_ag_dio_dbx_dev_glb_001_name')]",
+      "properties": {
+        "armRoleReceivers": [],
+        "automationRunbookReceivers": [],
+        "azureAppPushReceivers": [],
+        "azureFunctionReceivers": [],
+        "emailReceivers": [
+          {
+            "emailAddress": "<email>",
+            "name": "email-dono",
+            "useCommonAlertSchema": true
+          }
+        ],
+        "enabled": true,
+        "eventHubReceivers": [],
+        "groupShortName": "ag-diodbx",
+        "itsmReceivers": [],
+        "logicAppReceivers": [],
+        "smsReceivers": [],
+        "voiceReceivers": [],
+        "webhookReceivers": []
+      },
+      "tags": {
+        "ambiente": "dev",
+        "centro-de-custo": "cc-estudos-dados",
+        "criado-via": "arm-template",
+        "desafio": "01",
+        "dono": "gorc-supply",
+        "expira-em": "2026-11-29",
+        "projeto": "dio-azure-databricks"
+      },
+      "type": "microsoft.insights/actionGroups"
+    },
+    {
+      "apiVersion": "2025-04-01-preview",
+      "location": "brazilsouth",
+      "name": "[parameters('dashboards_dash_dio_dbx_dev_brs_001_name')]",
+      "properties": {
+        "lenses": [
+          {
+            "order": 0,
+            "parts": [
+              {
+                "metadata": {
+                  "inputs": [],
+                  "settings": {
+                    "content": {
+                      "settings": {
+                        "content": "Painel do primeiro desafio da série DIO Azure Databricks.\r\n\r\n**Atalhos**\r\n\r\n- [Análise de custos do grupo](https://portal.azure.com/#@/resource/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/costanalysis)\r\n- [Budgets do grupo](https://portal.azure.com/#@/resource/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/budgets)\r\n- [Execuções no ADF Studio](https://adf.azure.com/en/monitoring/pipelineruns?factory=%2Fsubscriptions%2F<subscription-id>%2FresourceGroups%2Frg-dio-dbx-dev-brs-001%2Fproviders%2FMicrosoft.DataFactory%2Ffactories%2Fadf-dio-dbx-dev-brs-001)\r\n\r\nBudget do grupo: **R$ 10/mês**. Alerta: qualquer pipeline com falha.\r\n\r\n_Os dados de custo podem levar de 8 a 24 horas para aparecer._",
+                        "markdownUri": null,
+                        "subtitle": "rg-dio-dbx-dev-brs-001",
+                        "title": "Desafio 01 - ADF e custos"
+                      }
+                    }
+                  },
+                  "type": "Extension/HubsExtension/PartType/MarkdownPart"
+                },
+                "position": {
+                  "colSpan": 6,
+                  "rowSpan": 4,
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              {
+                "metadata": {
+                  "inputs": [
+                    {
+                      "name": "queryInputs",
+                      "value": {
+                        "chartType": 0,
+                        "id": "[parameters('factories_adf_dio_dbx_dev_brs_001_externalid')]",
+                        "metrics": [
+                          {
+                            "name": "PipelineSucceededRuns",
+                            "resourceId": "[parameters('factories_adf_dio_dbx_dev_brs_001_externalid')]"
+                          }
+                        ],
+                        "timespan": {
+                          "duration": "PT24H"
+                        }
+                      }
+                    }
+                  ],
+                  "type": "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart"
+                },
+                "position": {
+                  "colSpan": 6,
+                  "rowSpan": 4,
+                  "x": 6,
+                  "y": 0
+                }
+              },
+              {
+                "metadata": {
+                  "inputs": [
+                    {
+                      "name": "queryInputs",
+                      "value": {
+                        "chartType": 0,
+                        "id": "[parameters('factories_adf_dio_dbx_dev_brs_001_externalid')]",
+                        "metrics": [
+                          {
+                            "name": "PipelineFailedRuns",
+                            "resourceId": "[parameters('factories_adf_dio_dbx_dev_brs_001_externalid')]"
+                          }
+                        ],
+                        "timespan": {
+                          "duration": "PT24H"
+                        }
+                      }
+                    }
+                  ],
+                  "type": "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart"
+                },
+                "position": {
+                  "colSpan": 6,
+                  "rowSpan": 4,
+                  "x": 12,
+                  "y": 0
+                }
+              },
+              {
+                "metadata": {
+                  "inputs": [
+                    {
+                      "isOptional": true,
+                      "name": "resourceGroup"
+                    },
+                    {
+                      "isOptional": true,
+                      "name": "id",
+                      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001"
+                    }
+                  ],
+                  "type": "Extension/HubsExtension/PartType/ResourceGroupMapPinnedPart"
+                },
+                "position": {
+                  "colSpan": 6,
+                  "rowSpan": 4,
+                  "x": 0,
+                  "y": 4
+                }
+              },
+              {
+                "metadata": {
+                  "inputs": [
+                    {
+                      "name": "queryInputs",
+                      "value": {
+                        "chartType": 0,
+                        "id": "[parameters('factories_adf_dio_dbx_dev_brs_001_externalid')]",
+                        "metrics": [
+                          {
+                            "name": "ActivitySucceededRuns",
+                            "resourceId": "[parameters('factories_adf_dio_dbx_dev_brs_001_externalid')]"
+                          },
+                          {
+                            "name": "ActivityFailedRuns",
+                            "resourceId": "[parameters('factories_adf_dio_dbx_dev_brs_001_externalid')]"
+                          }
+                        ],
+                        "timespan": {
+                          "duration": "PT24H"
+                        }
+                      }
+                    }
+                  ],
+                  "type": "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart"
+                },
+                "position": {
+                  "colSpan": 12,
+                  "rowSpan": 4,
+                  "x": 6,
+                  "y": 4
+                }
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "model": {}
+        }
+      },
+      "tags": {
+        "ambiente": "dev",
+        "centro-de-custo": "cc-estudos-dados",
+        "criado-via": "arm-template",
+        "desafio": "01",
+        "dono": "gorc-supply",
+        "expira-em": "2026-11-29",
+        "hidden-title": "DIO Databricks 01 - ADF e custos",
+        "projeto": "dio-azure-databricks"
+      },
+      "type": "Microsoft.Portal/dashboards"
+    },
+    {
+      "apiVersion": "2026-01-01",
+      "dependsOn": [
+        "[resourceId('microsoft.insights/actionGroups', parameters('actionGroups_ag_dio_dbx_dev_glb_001_name'))]"
+      ],
+      "location": "global",
+      "name": "[parameters('metricAlerts_alert_adf_falhas_dio_dbx_dev_brs_001_name')]",
+      "properties": {
+        "actions": [
+          {
+            "actionGroupId": "[resourceId('microsoft.insights/actionGroups', parameters('actionGroups_ag_dio_dbx_dev_glb_001_name'))]"
+          }
+        ],
+        "autoMitigate": true,
+        "criteria": {
+          "allOf": [
+            {
+              "criterionType": "StaticThresholdCriterion",
+              "dimensions": [],
+              "metricName": "PipelineFailedRuns",
+              "metricNamespace": "Microsoft.DataFactory/factories",
+              "name": "execucoes_com_falha",
+              "operator": "GreaterThan",
+              "threshold": 0.0,
+              "timeAggregation": "Total"
+            }
+          ],
+          "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria"
+        },
+        "description": "Dispara quando qualquer execução de pipeline do ADF falha (PipelineFailedRuns > 0 em 5 minutos).",
+        "enabled": true,
+        "evaluationFrequency": "PT5M",
+        "scopes": [
+          "[parameters('factories_adf_dio_dbx_dev_brs_001_externalid')]"
+        ],
+        "severity": 2,
+        "windowSize": "PT5M"
+      },
+      "tags": {
+        "ambiente": "dev",
+        "centro-de-custo": "cc-estudos-dados",
+        "criado-via": "arm-template",
+        "desafio": "01",
+        "dono": "gorc-supply",
+        "expira-em": "2026-11-29",
+        "projeto": "dio-azure-databricks"
+      },
+      "type": "Microsoft.Insights/metricAlerts"
+    }
+  ],
+  "variables": {}
+}

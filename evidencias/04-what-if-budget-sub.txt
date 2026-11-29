@@ -1,0 +1,56 @@
+# 2026-11-29T14:12:41Z | gerado por 04_monitoring.sh | saída sanitizada
+Note: The result may contain false positive predictions (noise).
+You can help us improve the accuracy of the result by opening an issue here: https://aka.ms/WhatIfIssues
+NOTICE! - Want to get What-if without noise? Move to Deployment Stacks What-If https://aka.ms/stackswhatifGA
+
+Resource and property changes are indicated with this symbol:
+  + Create
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/<subscription-id>
+
+  + Microsoft.Consumption/budgets/budget-dio-dbx-sub-glb-000 [2024-08-01]
+
+      apiVersion:                                              "2024-08-01"
+      id:                                                      "/subscriptions/<subscription-id>/providers/Microsoft.Consumption/budgets/budget-dio-dbx-sub-glb-000"
+      name:                                                    "budget-dio-dbx-sub-glb-000"
+      properties.amount:                                       25
+      properties.category:                                     "Cost"
+      properties.notifications.previsto_100_pct.contactEmails: [
+        0: "<email>"
+      ]
+      properties.notifications.previsto_100_pct.enabled:       true
+      properties.notifications.previsto_100_pct.locale:        "pt-br"
+      properties.notifications.previsto_100_pct.operator:      "GreaterThanOrEqualTo"
+      properties.notifications.previsto_100_pct.threshold:     100
+      properties.notifications.previsto_100_pct.thresholdType: "Forecasted"
+      properties.notifications.real_100_pct.contactEmails: [
+        0: "<email>"
+      ]
+      properties.notifications.real_100_pct.enabled:           true
+      properties.notifications.real_100_pct.locale:            "pt-br"
+      properties.notifications.real_100_pct.operator:          "GreaterThanOrEqualTo"
+      properties.notifications.real_100_pct.threshold:         100
+      properties.notifications.real_100_pct.thresholdType:     "Actual"
+      properties.notifications.real_50_pct.contactEmails: [
+        0: "<email>"
+      ]
+      properties.notifications.real_50_pct.enabled:            true
+      properties.notifications.real_50_pct.locale:             "pt-br"
+      properties.notifications.real_50_pct.operator:           "GreaterThanOrEqualTo"
+      properties.notifications.real_50_pct.threshold:          50
+      properties.notifications.real_50_pct.thresholdType:      "Actual"
+      properties.notifications.real_80_pct.contactEmails: [
+        0: "<email>"
+      ]
+      properties.notifications.real_80_pct.enabled:            true
+      properties.notifications.real_80_pct.locale:             "pt-br"
+      properties.notifications.real_80_pct.operator:           "GreaterThanOrEqualTo"
+      properties.notifications.real_80_pct.threshold:          80
+      properties.notifications.real_80_pct.thresholdType:      "Actual"
+      properties.timeGrain:                                    "Monthly"
+      properties.timePeriod.startDate:                         "2026-11-01T00:00:00Z"
+      type:                                                    "Microsoft.Consumption/budgets"
+
+Resource changes: 1 to create.

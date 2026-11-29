@@ -1,0 +1,282 @@
+# 2026-11-29T14:11:31Z | gerado por 04_monitoring.sh | saída sanitizada
+Note: The result may contain false positive predictions (noise).
+You can help us improve the accuracy of the result by opening an issue here: https://aka.ms/WhatIfIssues
+NOTICE! - Want to get What-if without noise? Move to Deployment Stacks What-If https://aka.ms/stackswhatifGA
+
+Resource and property changes are indicated with these symbols:
+  + Create
+  * Ignore
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001
+
+  + Microsoft.Consumption/budgets/budget-dio-dbx-dev-brs-001 [2024-08-01]
+
+      apiVersion:                                              "2024-08-01"
+      id:                                                      "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Consumption/budgets/budget-dio-dbx-dev-brs-001"
+      name:                                                    "budget-dio-dbx-dev-brs-001"
+      properties.amount:                                       10
+      properties.category:                                     "Cost"
+      properties.notifications.previsto_100_pct.contactEmails: [
+        0: "<email>"
+      ]
+      properties.notifications.previsto_100_pct.contactGroups: [
+        0: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Insights/actionGroups/ag-dio-dbx-dev-glb-001"
+      ]
+      properties.notifications.previsto_100_pct.enabled:       true
+      properties.notifications.previsto_100_pct.locale:        "pt-br"
+      properties.notifications.previsto_100_pct.operator:      "GreaterThanOrEqualTo"
+      properties.notifications.previsto_100_pct.threshold:     100
+      properties.notifications.previsto_100_pct.thresholdType: "Forecasted"
+      properties.notifications.real_100_pct.contactEmails: [
+        0: "<email>"
+      ]
+      properties.notifications.real_100_pct.contactGroups: [
+        0: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Insights/actionGroups/ag-dio-dbx-dev-glb-001"
+      ]
+      properties.notifications.real_100_pct.enabled:           true
+      properties.notifications.real_100_pct.locale:            "pt-br"
+      properties.notifications.real_100_pct.operator:          "GreaterThanOrEqualTo"
+      properties.notifications.real_100_pct.threshold:         100
+      properties.notifications.real_100_pct.thresholdType:     "Actual"
+      properties.notifications.real_50_pct.contactEmails: [
+        0: "<email>"
+      ]
+      properties.notifications.real_50_pct.contactGroups: [
+        0: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Insights/actionGroups/ag-dio-dbx-dev-glb-001"
+      ]
+      properties.notifications.real_50_pct.enabled:            true
+      properties.notifications.real_50_pct.locale:             "pt-br"
+      properties.notifications.real_50_pct.operator:           "GreaterThanOrEqualTo"
+      properties.notifications.real_50_pct.threshold:          50
+      properties.notifications.real_50_pct.thresholdType:      "Actual"
+      properties.notifications.real_80_pct.contactEmails: [
+        0: "<email>"
+      ]
+      properties.notifications.real_80_pct.contactGroups: [
+        0: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Insights/actionGroups/ag-dio-dbx-dev-glb-001"
+      ]
+      properties.notifications.real_80_pct.enabled:            true
+      properties.notifications.real_80_pct.locale:             "pt-br"
+      properties.notifications.real_80_pct.operator:           "GreaterThanOrEqualTo"
+      properties.notifications.real_80_pct.threshold:          80
+      properties.notifications.real_80_pct.thresholdType:      "Actual"
+      properties.timeGrain:                                    "Monthly"
+      properties.timePeriod.startDate:                         "2026-11-01T00:00:00Z"
+      type:                                                    "Microsoft.Consumption/budgets"
+
+  + Microsoft.Insights/actionGroups/ag-dio-dbx-dev-glb-001 [2023-01-01]
+
+      apiVersion:                "2023-01-01"
+      id:                        "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Insights/actionGroups/ag-dio-dbx-dev-glb-001"
+      location:                  "global"
+      name:                      "ag-dio-dbx-dev-glb-001"
+      properties.emailReceivers: [
+        0:
+
+          emailAddress:         "<email>"
+          name:                 "email-dono"
+          useCommonAlertSchema: true
+
+      ]
+      properties.enabled:        true
+      properties.groupShortName: "ag-diodbx"
+      tags.ambiente:             "dev"
+      tags.centro-de-custo:      "cc-estudos-dados"
+      tags.criado-via:           "arm-template"
+      tags.desafio:              "01"
+      tags.dono:                 "gorc-supply"
+      tags.expira-em:            "2026-11-29"
+      tags.projeto:              "dio-azure-databricks"
+      type:                      "Microsoft.Insights/actionGroups"
+
+  + Microsoft.Insights/metricAlerts/alert-adf-falhas-dio-dbx-dev-brs-001 [2018-03-01]
+
+      apiVersion:                     "2018-03-01"
+      id:                             "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Insights/metricAlerts/alert-adf-falhas-dio-dbx-dev-brs-001"
+      location:                       "global"
+      name:                           "alert-adf-falhas-dio-dbx-dev-brs-001"
+      properties.actions: [
+        0:
+
+          actionGroupId: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Insights/actionGroups/ag-dio-dbx-dev-glb-001"
+
+      ]
+      properties.autoMitigate:        true
+      properties.criteria.allOf: [
+        0:
+
+          criterionType:   "StaticThresholdCriterion"
+          metricName:      "PipelineFailedRuns"
+          metricNamespace: "Microsoft.DataFactory/factories"
+          name:            "execucoes_com_falha"
+          operator:        "GreaterThan"
+          threshold:       0
+          timeAggregation: "Total"
+
+      ]
+      properties.criteria.odata.type: "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria"
+      properties.description:         "Dispara quando qualquer execução de pipeline do ADF falha (PipelineFailedRuns > 0 em 5 minutos)."
+      properties.enabled:             true
+      properties.evaluationFrequency: "PT5M"
+      properties.scopes: [
+        0: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+      ]
+      properties.severity:            2
+      properties.windowSize:          "PT5M"
+      tags.ambiente:                  "dev"
+      tags.centro-de-custo:           "cc-estudos-dados"
+      tags.criado-via:                "arm-template"
+      tags.desafio:                   "01"
+      tags.dono:                      "gorc-supply"
+      tags.expira-em:                 "2026-11-29"
+      tags.projeto:                   "dio-azure-databricks"
+      type:                           "Microsoft.Insights/metricAlerts"
+
+  + Microsoft.Portal/dashboards/dash-dio-dbx-dev-brs-001 [2022-12-01-preview]
+
+      apiVersion:           "2022-12-01-preview"
+      id:                   "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Portal/dashboards/dash-dio-dbx-dev-brs-001"
+      location:             "brazilsouth"
+      name:                 "dash-dio-dbx-dev-brs-001"
+      properties.lenses: [
+        0:
+
+          order: 0
+          parts: [
+            0:
+
+              metadata.settings.content.settings.content:  "Painel do primeiro desafio da série DIO Azure Databricks.
+
+**Atalhos**
+
+- [Análise de custos do grupo](https://portal.azure.com/#@/resource/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/costanalysis)
+- [Budgets do grupo](https://portal.azure.com/#@/resource/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/budgets)
+- [Execuções no ADF Studio](https://adf.azure.com/en/monitoring/pipelineruns?factory=%2Fsubscriptions%2F<subscription-id>%2FresourceGroups%2Frg-dio-dbx-dev-brs-001%2Fproviders%2FMicrosoft.DataFactory%2Ffactories%2Fadf-dio-dbx-dev-brs-001)
+
+Budget do grupo: **R$ 10/mês**. Alerta: qualquer pipeline com falha.
+
+_Os dados de custo podem levar de 8 a 24 horas para aparecer._"
+              metadata.settings.content.settings.subtitle: "rg-dio-dbx-dev-brs-001"
+              metadata.settings.content.settings.title:    "Desafio 01 - ADF e custos"
+              metadata.type:                               "Extension/HubsExtension/PartType/MarkdownPart"
+              position.colSpan:                            6
+              position.rowSpan:                            4
+              position.x:                                  0
+              position.y:                                  0
+
+            1:
+
+              metadata.inputs: [
+                0:
+
+                  name:                    "queryInputs"
+                  value.chartType:         0
+                  value.id:                "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+                  value.metrics: [
+                    0:
+
+                      name:       "PipelineSucceededRuns"
+                      resourceId: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+
+                  ]
+                  value.timespan.duration: "PT24H"
+
+              ]
+              metadata.type:    "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart"
+              position.colSpan: 6
+              position.rowSpan: 4
+              position.x:       6
+              position.y:       0
+
+            2:
+
+              metadata.inputs: [
+                0:
+
+                  name:                    "queryInputs"
+                  value.chartType:         0
+                  value.id:                "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+                  value.metrics: [
+                    0:
+
+                      name:       "PipelineFailedRuns"
+                      resourceId: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+
+                  ]
+                  value.timespan.duration: "PT24H"
+
+              ]
+              metadata.type:    "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart"
+              position.colSpan: 6
+              position.rowSpan: 4
+              position.x:       12
+              position.y:       0
+
+            3:
+
+              metadata.inputs: [
+                0:
+
+                  isOptional: true
+                  name:       "resourceGroup"
+
+                1:
+
+                  isOptional: true
+                  name:       "id"
+                  value:      "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001"
+
+              ]
+              metadata.type:    "Extension/HubsExtension/PartType/ResourceGroupMapPinnedPart"
+              position.colSpan: 6
+              position.rowSpan: 4
+              position.x:       0
+              position.y:       4
+
+            4:
+
+              metadata.inputs: [
+                0:
+
+                  name:                    "queryInputs"
+                  value.chartType:         0
+                  value.id:                "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+                  value.metrics: [
+                    0:
+
+                      name:       "ActivitySucceededRuns"
+                      resourceId: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+
+                    1:
+
+                      name:       "ActivityFailedRuns"
+                      resourceId: "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+
+                  ]
+                  value.timespan.duration: "PT24H"
+
+              ]
+              metadata.type:    "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart"
+              position.colSpan: 12
+              position.rowSpan: 4
+              position.x:       6
+              position.y:       4
+
+          ]
+
+      ]
+      tags.ambiente:        "dev"
+      tags.centro-de-custo: "cc-estudos-dados"
+      tags.criado-via:      "arm-template"
+      tags.desafio:         "01"
+      tags.dono:            "gorc-supply"
+      tags.expira-em:       "2026-11-29"
+      tags.hidden-title:    "DIO Databricks 01 - ADF e custos"
+      tags.projeto:         "dio-azure-databricks"
+      type:                 "Microsoft.Portal/dashboards"
+
+  * Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001
+
+Resource changes: 4 to create, 1 to ignore.

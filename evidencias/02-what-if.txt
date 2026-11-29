@@ -1,0 +1,72 @@
+# 2026-11-29T14:08:03Z | gerado por 02_deploy_infra.sh | saída sanitizada
+Note: The result may contain false positive predictions (noise).
+You can help us improve the accuracy of the result by opening an issue here: https://aka.ms/WhatIfIssues
+NOTICE! - Want to get What-if without noise? Move to Deployment Stacks What-If https://aka.ms/stackswhatifGA
+
+Resource and property changes are indicated with this symbol:
+  + Create
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001
+
+  + Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001 [2018-06-01]
+
+      apiVersion:                     "2018-06-01"
+      id:                             "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+      identity.type:                  "SystemAssigned"
+      location:                       "brazilsouth"
+      name:                           "adf-dio-dbx-dev-brs-001"
+      properties.publicNetworkAccess: "Enabled"
+      tags.ambiente:                  "dev"
+      tags.centro-de-custo:           "cc-estudos-dados"
+      tags.criado-via:                "arm-template"
+      tags.desafio:                   "01"
+      tags.dono:                      "gorc-supply"
+      tags.expira-em:                 "2026-11-29"
+      tags.projeto:                   "dio-azure-databricks"
+      type:                           "Microsoft.DataFactory/factories"
+
+  + Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001/pipelines/pl_demo_wait [2018-06-01]
+
+      apiVersion:                               "2018-06-01"
+      id:                                       "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001/pipelines/pl_demo_wait"
+      name:                                     "pl_demo_wait"
+      properties.activities: [
+        0:
+
+          description:                      "Espera curta para simular processamento."
+          name:                             "wait_curto"
+          type:                             "Wait"
+          typeProperties.waitTimeInSeconds: 5
+
+        1:
+
+          dependsOn: [
+            0:
+
+              activity: "wait_curto"
+              dependencyConditions: [
+                0: "Succeeded"
+              ]
+
+          ]
+          description:                 "Registra o RunId da execução na variável status."
+          name:                        "set_status"
+          type:                        "SetVariable"
+          typeProperties.value.type:   "Expression"
+          typeProperties.value.value:  "@concat('ok-', pipeline().RunId)"
+          typeProperties.variableName: "status"
+
+      ]
+      properties.annotations: [
+        0: "dio"
+        1: "desafio-01"
+        2: "demo"
+      ]
+      properties.description:                   "Pipeline de demonstração: espera alguns segundos e grava o RunId numa variável. Não lê nem grava dados, não usa linked service nem dataset."
+      properties.variables.status.defaultValue: "pendente"
+      properties.variables.status.type:         "String"
+      type:                                     "Microsoft.DataFactory/factories/pipelines"
+
+Resource changes: 2 to create.

@@ -1,0 +1,15 @@
+# 2026-11-29T14:07:57Z | gerado por 02_deploy_infra.sh | saída sanitizada
+{
+  "location": "brazilsouth",
+  "name": "rg-dio-dbx-dev-brs-001",
+  "state": "Succeeded",
+  "tags": {
+    "ambiente": "dev",
+    "centro-de-custo": "cc-estudos-dados",
+    "criado-via": "azure-cli",
+    "desafio": "01",
+    "dono": "gorc-supply",
+    "expira-em": "2026-11-29",
+    "projeto": "dio-azure-databricks"
+  }
+}

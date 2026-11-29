@@ -1,0 +1,20 @@
+# 2026-11-29T14:08:23Z | gerado por 02_deploy_infra.sh | saída sanitizada
+{
+  "deployment": "adf-20261129140823",
+  "duration": "PT11.7784776S",
+  "outputs": {
+    "factoryId": {
+      "type": "String",
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.DataFactory/factories/adf-dio-dbx-dev-brs-001"
+    },
+    "factoryName": {
+      "type": "String",
+      "value": "adf-dio-dbx-dev-brs-001"
+    },
+    "pipelineName": {
+      "type": "String",
+      "value": "pl_demo_wait"
+    }
+  },
+  "state": "Succeeded"
+}

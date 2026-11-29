@@ -1,0 +1,23 @@
+# 2026-11-29T14:12:01Z | gerado por 04_monitoring.sh | saída sanitizada
+{
+  "deployment": "monitoring-20261129141201",
+  "outputs": {
+    "actionGroupId": {
+      "type": "String",
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-dio-dbx-dev-brs-001/providers/Microsoft.Insights/actionGroups/ag-dio-dbx-dev-glb-001"
+    },
+    "alertName": {
+      "type": "String",
+      "value": "alert-adf-falhas-dio-dbx-dev-brs-001"
+    },
+    "budgetName": {
+      "type": "String",
+      "value": "budget-dio-dbx-dev-brs-001"
+    },
+    "dashboardName": {
+      "type": "String",
+      "value": "dash-dio-dbx-dev-brs-001"
+    }
+  },
+  "state": "Succeeded"
+}

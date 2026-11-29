@@ -1,0 +1,9 @@
+# 2026-11-29T14:11:08Z | gerado por 03_run_pipeline.sh (resumo regenerado) | saída sanitizada
+run    status     inicio (UTC)           fim (UTC)              duracao_ms
+run-1  Succeeded  2026-11-29T14:09:52    2026-11-29T14:10:05    13816
+run-2  Succeeded  2026-11-29T14:10:10    2026-11-29T14:10:23    13375
+run-3  Succeeded  2026-11-29T14:10:28    2026-11-29T14:10:40    12614
+
+Pipeline: pl_demo_wait | Factory: adf-dio-dbx-dev-brs-001 | Grupo: rg-dio-dbx-dev-brs-001
+Execuções de atividade de orquestração geradas: 6 (Wait + Set Variable por execução)
+(Resumo regenerado com az datafactory pipeline-run query-by-factory após correção do formato; nenhuma execução extra foi disparada.)

@@ -1,0 +1,14 @@
+# 2026-11-29T14:16:16Z | gerado por 05_cost_report.sh | saída sanitizada
+Relatório de custo (ActualCost, mês corrente até hoje)
+Gerado em: 2026-11-29T14:16:16Z
+Observação: Cost Management atualiza com atraso de várias horas; zero logo após o deploy é esperado.
+
+== Grupo de recursos rg-dio-dbx-dev-brs-001 ==
+  (sem linhas de custo ainda)
+
+== Assinatura ==
+  (sem linhas de custo ainda)
+
+== Budgets ==
+  budget-dio-dbx-dev-brs-001     limite=10.0 gasto_atual=0.0 BRL
+  budget-dio-dbx-sub-glb-000     limite=25.0 gasto_atual=0.0 BRL

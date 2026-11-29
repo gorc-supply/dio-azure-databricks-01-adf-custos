@@ -1,0 +1,14 @@
+# 2026-11-29T14:09:01Z | gerado por 02_deploy_infra.sh | saída sanitizada
+{
+  "activities": [
+    {
+      "name": "wait_curto",
+      "type": "Wait"
+    },
+    {
+      "name": "set_status",
+      "type": "SetVariable"
+    }
+  ],
+  "name": "pl_demo_wait"
+}

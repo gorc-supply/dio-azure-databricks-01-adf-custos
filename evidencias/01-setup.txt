@@ -1,0 +1,19 @@
+# 2026-11-29T14:07:36Z | gerado por 01_setup.sh | saída sanitizada
+Assinatura: Azure subscription 1
+Estado: Enabled
+Subscription ID: <subscription-id>
+Tenant ID: <tenant-id>
+Usuário: <email>
+Moeda (Cost Management): indisponível
+
+Providers:
+  Microsoft.DataFactory        Registered
+  Microsoft.Insights           Registered
+  Microsoft.AlertsManagement   Registered
+  Microsoft.Consumption        Registered
+  Microsoft.CostManagement     Registered
+  Microsoft.Portal             Registered
+  Microsoft.CloudShell         Registered
+
+Azure CLI: 2.93.0
+Extensão datafactory: 1.0.4
