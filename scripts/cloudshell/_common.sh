@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# Funções e configuração compartilhadas pelos scripts 01-05 e 99.
+# Não execute direto: cada script faz `source` deste arquivo.
+
+# ---------------------------------------------------------------------------
+# Caminhos
+# ---------------------------------------------------------------------------
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+ARM_DIR="$REPO_ROOT/infra/arm"
+EVID_DIR="$REPO_ROOT/evidencias"
+mkdir -p "$EVID_DIR"
+
+# ---------------------------------------------------------------------------
+# Configuração: padrões + .env opcional (o .env é ignorado pelo Git)
+# ---------------------------------------------------------------------------
+if [[ -f "$REPO_ROOT/.env" ]]; then
+  # shellcheck disable=SC1091
+  set -a; source "$REPO_ROOT/.env"; set +a
+fi
+
+EXPECTED_SUBSCRIPTION="${EXPECTED_SUBSCRIPTION:-Azure subscription 1}"
+PROJETO="${PROJETO:-dio-dbx}"
+AMBIENTE="${AMBIENTE:-dev}"
+LOCATION="${LOCATION:-brazilsouth}"
+REGIAO_CODIGO="${REGIAO_CODIGO:-brs}"
+SEQ="${SEQ:-001}"
+
+TAG_PROJETO="${TAG_PROJETO:-dio-azure-databricks}"
+TAG_DONO="${TAG_DONO:-gorc-supply}"
+TAG_CENTRO_CUSTO="${TAG_CENTRO_CUSTO:-cc-estudos-dados}"
+TAG_DESAFIO="${TAG_DESAFIO:-01}"
+TAG_EXPIRA_EM="${TAG_EXPIRA_EM:-}"
+[[ -z "$TAG_EXPIRA_EM" ]] && TAG_EXPIRA_EM="$(date +%F)"
+
+BUDGET_RG_VALOR="${BUDGET_RG_VALOR:-10}"
+BUDGET_SUB_VALOR="${BUDGET_SUB_VALOR:-25}"
+
+# Nomes (docs/nomenclatura.md): <tipo>-<projeto>-<ambiente>-<região>-<sequencial>
+SUFIXO="${PROJETO}-${AMBIENTE}-${REGIAO_CODIGO}-${SEQ}"
+RG_NAME="rg-${SUFIXO}"
+ADF_NAME="adf-${SUFIXO}"
+PIPELINE_NAME="pl_demo_wait"
+AG_NAME="ag-${PROJETO}-${AMBIENTE}-glb-${SEQ}"
+AG_SHORT="ag-diodbx"
+ALERT_NAME="alert-adf-falhas-${SUFIXO}"
+DASH_NAME="dash-${SUFIXO}"
+BUDGET_RG_NAME="budget-${SUFIXO}"
+BUDGET_SUB_NAME="budget-${PROJETO}-sub-glb-000"
+
+# ---------------------------------------------------------------------------
+# Saída
+# ---------------------------------------------------------------------------
+info()  { printf '\033[1;34m[info]\033[0m %s\n' "$*"; }
+ok()    { printf '\033[1;32m[ ok ]\033[0m %s\n' "$*"; }
+warn()  { printf '\033[1;33m[aviso]\033[0m %s\n' "$*"; }
+die()   { printf '\033[1;31m[erro]\033[0m %s\n' "$*" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# Trava de segurança: só roda na assinatura esperada e habilitada
+# ---------------------------------------------------------------------------
+require_subscription() {
+  command -v az >/dev/null 2>&1 || die "Azure CLI (az) não encontrado. No Cloud Shell ele já vem instalado."
+  local acc
+  acc="$(az account show --query '{name:name, state:state, id:id, tenant:tenantId, user:user.name}' -o tsv 2>/dev/null)" \
+    || die "az não está logado. Rode: az login"
+  IFS=$'\t' read -r SUB_NAME SUB_STATE SUB_ID TENANT_ID AZ_USER <<<"$acc"
+  export SUB_NAME SUB_STATE SUB_ID TENANT_ID AZ_USER
+  [[ "$SUB_NAME" == "$EXPECTED_SUBSCRIPTION" ]] \
+    || die "Assinatura ativa é '$SUB_NAME', esperado '$EXPECTED_SUBSCRIPTION'. Use: az account set --subscription \"$EXPECTED_SUBSCRIPTION\""
+  [[ "$SUB_STATE" == "Enabled" ]] || die "Assinatura '$SUB_NAME' está '$SUB_STATE' (esperado Enabled)."
+  ok "Assinatura conferida: '$SUB_NAME' (Enabled)"
+}
+
+# ---------------------------------------------------------------------------
+# Sanitização: troca IDs, e-mail e tenant por marcadores antes de salvar evidência
+# ---------------------------------------------------------------------------
+sanitize() {
+  local s=(-e 's/[A-Za-z0-9-]+\.onmicrosoft\.com/<tenant>.onmicrosoft.com/g')
+  [[ -n "${SUB_ID:-}" ]]    && s+=(-e "s/${SUB_ID}/<subscription-id>/g")
+  [[ -n "${TENANT_ID:-}" ]] && s+=(-e "s/${TENANT_ID}/<tenant-id>/g")
+  [[ -n "${AZ_USER:-}" ]]   && s+=(-e "s/$(printf '%s' "$AZ_USER" | sed 's/[][\.*^$/+?(){}|]/\\&/g')/<email>/g")
+  s+=(-e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g')
+  s+=(-e 's/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/<guid>/g')
+  sed -E "${s[@]}"
+}
+
+# save_evidence <arquivo> : lê stdin, sanitiza e grava em evidencias/<arquivo>
+save_evidence() {
+  local file="$EVID_DIR/$1"
+  { echo "# $(date -u +%FT%TZ) | gerado por $(basename "$0") | saída sanitizada"; sanitize; } >"$file"
+  ok "Evidência salva: evidencias/$1"
+}
+
+# ---------------------------------------------------------------------------
+# Tags
+# ---------------------------------------------------------------------------
+tags_cli() { # formato k=v para --tags
+  printf '%s ' "projeto=$TAG_PROJETO" "ambiente=$AMBIENTE" "dono=$TAG_DONO" \
+    "centro-de-custo=$TAG_CENTRO_CUSTO" "desafio=$TAG_DESAFIO" "criado-via=$1" "expira-em=$TAG_EXPIRA_EM"
+}
+tags_json() { # objeto JSON para os templates
+  cat <<EOF
+{"projeto":"$TAG_PROJETO","ambiente":"$AMBIENTE","dono":"$TAG_DONO","centro-de-custo":"$TAG_CENTRO_CUSTO","desafio":"$TAG_DESAFIO","criado-via":"$1","expira-em":"$TAG_EXPIRA_EM"}
+EOF
+}
+
+# ---------------------------------------------------------------------------
+# E-mail de alerta (nunca versionado)
+# ---------------------------------------------------------------------------
+alert_email() {
+  local e="${ALERT_EMAIL:-}"
+  [[ -z "$e" ]] && e="$(az account show --query user.name -o tsv)"
+  [[ "$e" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] \
+    || die "Não consegui ler um e-mail válido da conta logada. Defina ALERT_EMAIL no .env."
+  printf '%s' "$e"
+}
+
+# startDate de um budget existente (para reimplantar sem mudar a data), ou o 1º dia do mês atual
+budget_start_date() { # <escopo-arm> <nome>
+  local d
+  d="$(az rest --method get \
+        --url "https://management.azure.com$1/providers/Microsoft.Consumption/budgets/$2?api-version=2024-08-01" \
+        --query 'properties.timePeriod.startDate' -o tsv 2>/dev/null || true)"
+  if [[ -n "$d" ]]; then printf '%s' "${d%%T*}"; else date -u +%Y-%m-01; fi
+}
