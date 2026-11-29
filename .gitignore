@@ -32,3 +32,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 *.log
+
+# Resultado local da última captura
+tools/screenshots/_ultimo-resultado.json
+images/_*.svg
