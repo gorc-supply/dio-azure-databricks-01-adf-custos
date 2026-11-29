@@ -16,6 +16,6 @@ Os prints são capturados automaticamente (Playwright) no segundo prompt, depois
 | 10 | `10-dashboard.png` | Painel "DIO Databricks 01 - ADF e custos" | tiles de markdown, métricas e lista de recursos | ✔ |
 | 11 | `11-arm-template.png` | Grupo > Implantações (e Exportar modelo) | implantações com sucesso | ✔ |
 | 12 | `12-cloud-shell.png` | shell.azure.com > Bash, sem storage | `git clone`, `01_setup.sh`, `az resource list` | ✔ (refeito; lista via REST do grupo) |
-| 13 | `13-limpeza.png` | Grupos de recursos, após o `99_cleanup` | grupo do desafio ausente; budget da assinatura mantido | ☐ |
+| 13 | `13-limpeza.png` | Grupos de recursos, após o `99_cleanup` | grupo do desafio ausente; budget da assinatura mantido | ✔ (budget confirmado em `evidencias/99-limpeza.txt`) |
 
 Regra de custo para os prints: no máximo 2 execuções extras do pipeline (`03_run_pipeline 2`) e nunca criar Storage Account, inclusive a oferecida pelo Cloud Shell. Se o Cloud Shell exigir storage, o print 12 vira `12-cli-local.png` com a saída real da CLI local, com legenda dizendo isso.

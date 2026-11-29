@@ -19,6 +19,7 @@ Capturados em 29/11/2026 por `tools/screenshots/capture.py` (Chromium do Playwri
 | 10-dashboard.png | 1ª | OK | OK | |
 | 11-arm-template.png | 1ª | OK | OK | |
 | 12-cloud-shell.png | refeito (3ª rodada) | OK | **falso positivo** | o OCR leu o `0` de `…-01-adf-custos.git` (no `git clone`) como arroba, e o trecho casou com a regex de e-mail; na imagem não há e-mail. 1ª versão parou no painel inicial sem terminal e foi descartada |
+| 13-limpeza.png | 1ª (após o `99_cleanup`) | OK | OK | lista vazia; diretório mascarado; budget da assinatura confirmado por evidência em texto |
 
 Máscaras aplicadas antes de cada screenshot: substituição de texto no DOM de **todos os frames** (o portal usa iframes React) e um retângulo opaco "conta ocultada" sobre a área da conta.
 

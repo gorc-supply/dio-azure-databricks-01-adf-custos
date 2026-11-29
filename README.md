@@ -4,7 +4,7 @@ DIO · Azure Databricks · Desafio 1
 
 > **In English.** First challenge of a DIO series on Azure Databricks. I set up an Azure Data Factory with a small test pipeline, an Azure Monitor alert, a portal dashboard and two cost budgets, all described as ARM templates and deployed with Azure CLI scripts that run in Cloud Shell. My subscription is an Azure free trial (about US$ 200 of credit for 30 days, with a spending limit), so the project was designed to cost a few cents of that credit, with strict naming, tagging, budgets and same-day cleanup kept as good practice for when the account becomes Pay-As-You-Go.
 
-> **Status (29/11/2026):** implantação real feita (scripts 01 a 05, 3 execuções do pipeline, todas com sucesso), com as saídas sanitizadas em [evidencias/](evidencias/). Faltam os prints e a limpeza, que acontecem no mesmo dia, e o custo medido, que o Cost Management ainda não publicou. Detalhes em [PENDENCIAS.md](PENDENCIAS.md). Nenhum número deste README foi inventado: onde ainda não há medição, está escrito "estimativa".
+> **Status (29/11/2026):** implantação real feita (scripts 01 a 05, 3 execuções do pipeline, todas com sucesso), 13 prints capturados e verificados, e ambiente limpo no mesmo dia: o grupo do desafio foi apagado e só o budget da assinatura continua. Falta só o custo medido, que o Cost Management ainda não tinha publicado. Detalhes em [PENDENCIAS.md](PENDENCIAS.md). Nenhum número deste README foi inventado: onde ainda não há medição, está escrito "estimativa".
 
 ## Sobre o desafio
 
@@ -170,7 +170,7 @@ bash scripts/cloudshell/99_cleanup.sh
 O script apaga só o grupo de recursos (e com ele o factory, o alerta, o Action Group, o dashboard e o budget do grupo), confirma com `az group exists` e mantém o budget da assinatura.
 
 ![Lista de grupos de recursos depois da limpeza](images/13-limpeza.png)
-*Depois da limpeza: o grupo do desafio não existe mais e o budget da assinatura continua ativo.*
+*Depois do `99_cleanup`: a lista de grupos de recursos da assinatura ficou vazia. A confirmação que vale é a do script, `az group exists` retornando `false`, junto com a leitura do budget `budget-dio-dbx-sub-glb-000` (R$ 25), que continua ativo ([evidencias/99-limpeza.txt](evidencias/99-limpeza.txt)). Como a listagem de grupos da assinatura demorou a refletir mudanças neste dia, eu não uso a lista vazia sozinha como prova.*
 
 ## Referências
 

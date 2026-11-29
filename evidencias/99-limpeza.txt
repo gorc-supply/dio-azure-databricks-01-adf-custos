@@ -1,0 +1,12 @@
+# 2026-11-29T15:30:58Z | gerado por 99_cleanup.sh | saída sanitizada
+az group exists -n rg-dio-dbx-dev-brs-001 -> false
+
+Grupos de recursos restantes na assinatura:
+
+
+Budget permanente da assinatura (deve continuar existindo):
+{
+  "nome": "budget-dio-dbx-sub-glb-000",
+  "periodo": "Monthly",
+  "valor": 25.0
+}
