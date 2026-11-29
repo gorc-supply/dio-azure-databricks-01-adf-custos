@@ -26,7 +26,7 @@ Criar o factory não liga nada. Sem execução, não há orquestração, DIU nem
 
 ## Quanto custou este desafio
 
-**Número real: pendente.** Os passos 01 a 05 ainda não foram executados porque o Azure CLI não estava instalado na máquina (ver [ADR-000](decisions/ADR-000-plano.md)). Quando rodarem, o `05_cost_report` grava o valor real em `evidencias/05-custos-*.txt`. Os dados de custo do Cost Management atrasam várias horas (em geral de 8 a 24), então é normal o relatório mostrar zero no mesmo dia. Vale rodar o 05 de novo no dia seguinte.
+**Número real: ainda não publicado.** Os passos 01 a 05 rodaram em 29/11/2026, com 3 execuções do pipeline entre 14h09 e 14h10 (UTC). Na consulta das 14h16, o Cost Management não tinha nenhuma linha de custo para o grupo nem para a assinatura, e os budgets mostravam gasto atual de R$ 0,00 (moeda BRL confirmada pelo próprio budget). Os dados de custo atrasam várias horas (em geral de 8 a 24), então isso é o esperado. O valor real entra aqui quando a Análise de custos da assinatura mostrar a linha do Data Factory.
 
 **Estimativa** para 3 execuções do `pl_demo_wait`:
 

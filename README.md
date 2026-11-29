@@ -4,7 +4,7 @@ DIO · Azure Databricks · Desafio 1
 
 > **In English.** First challenge of a DIO series on Azure Databricks. I set up an Azure Data Factory with a small test pipeline, an Azure Monitor alert, a portal dashboard and two cost budgets, all described as ARM templates and deployed with Azure CLI scripts that run in Cloud Shell. Since my only subscription is Pay-As-You-Go with no credit and no spending limit, the whole project was designed to cost a few cents, with strict naming, tagging and same-day cleanup.
 
-> **Status (29/11/2026):** templates, scripts e documentação prontos e validados offline. A implantação real e os prints estão pendentes porque o Azure CLI ainda não estava instalado na minha máquina quando montei o projeto. O passo a passo para concluir está em [PENDENCIAS.md](PENDENCIAS.md). Nenhum número deste README foi inventado: onde ainda não há medição, está escrito "estimativa".
+> **Status (29/11/2026):** implantação real feita (scripts 01 a 05, 3 execuções do pipeline, todas com sucesso), com as saídas sanitizadas em [evidencias/](evidencias/). Faltam os prints e a limpeza, que acontecem no mesmo dia, e o custo medido, que o Cost Management ainda não publicou. Detalhes em [PENDENCIAS.md](PENDENCIAS.md). Nenhum número deste README foi inventado: onde ainda não há medição, está escrito "estimativa".
 
 ## Sobre o desafio
 
@@ -117,13 +117,13 @@ São quatro templates em [infra/arm/](infra/arm/): `azuredeploy.json` (ADF e pip
 
 Além do `validate` e do `what-if` dentro dos scripts, há uma checagem offline (`node scripts/validate-arm-offline.js`) que confere JSON, parâmetros, versões de API, limites dos budgets e regras de nome. O resultado está em [evidencias/validacao-offline.txt](evidencias/validacao-offline.txt).
 
-Depois do deploy, o `05_cost_report` exporta o template do grupo com `az group export`. A comparação entre o exportado e o escrito à mão está em [docs/arm-exportado-vs-autoral.md](docs/arm-exportado-vs-autoral.md). Resumindo o que espero confirmar: o export é uma fotografia do que existe, com nomes fixos e sem os budgets; o autoral é o que dá para reaplicar no próximo desafio trocando um parâmetro.
+Depois do deploy, o `05_cost_report` exporta o template do grupo com `az group export`. A comparação entre o exportado e o escrito à mão está em [docs/arm-exportado-vs-autoral.md](docs/arm-exportado-vs-autoral.md). O resultado foi mais revelador do que eu esperava: o `az group export` devolveu só 3 dos 4 recursos, porque não tem schema para `Microsoft.DataFactory/factories`. O recurso principal do desafio simplesmente não vem, nem os budgets. O que veio tem parâmetros sem valor padrão, Subscription ID fixo nos links do dashboard e o e-mail do Action Group em texto puro. O export serve para conferir o que existe; para recriar o ambiente, só o template autoral.
 
 ## Monitoramento e custos
 
 O Data Factory cobra por uso, não por estar ligado. Para este desafio, o medidor que importa é a orquestração: R$ 5,3758 a cada mil execuções de atividade em Brazil South (US$ 1,00), segundo a Azure Retail Prices API, que é a mesma fonte da página oficial de preços. Três execuções do pipeline geram seis execuções de atividade, o que dá cerca de R$ 0,03. Alerta de métrica (uma série, dentro das dez gratuitas), e-mails, dashboard e budgets não geram cobrança nesse volume.
 
-**Consumo real:** pendente da execução. Quando os scripts rodarem, o valor medido entra aqui e em `evidencias/05-custos-*.txt`. A conta completa, os outros medidores e a comparação entre os tipos de assinatura estão em [docs/custos.md](docs/custos.md).
+**Consumo real:** as 3 execuções rodaram às 14h09–14h10 (UTC) de 29/11/2026, cada uma com cerca de 13 segundos ([evidencias/03-execucoes-pipeline.txt](evidencias/03-execucoes-pipeline.txt)). Na consulta das 14h16, o Cost Management ainda não tinha nenhuma linha de custo, nem para o grupo nem para a assinatura, e os dois budgets marcavam R$ 0,00 em BRL ([evidencias/05-custos-20261129-1416.txt](evidencias/05-custos-20261129-1416.txt)). É o atraso normal do dado de custo; o número medido entra aqui quando aparecer. A conta completa, os outros medidores e a comparação entre os tipos de assinatura estão em [docs/custos.md](docs/custos.md).
 
 Um detalhe que eu não conhecia: pipeline que passa um mês inteiro sem rodar e sem gatilho é cobrado como "inativo", R$ 4,30 por mês. É pouco, mas é exatamente o tipo de custo que aparece quando um ambiente de laboratório fica esquecido.
 
