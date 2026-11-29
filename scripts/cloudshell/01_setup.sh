@@ -7,8 +7,8 @@ source "$(dirname "$0")/_common.sh"
 
 require_subscription
 
-# Providers usados no desafio. Registrar provider é gratuito.
-PROVIDERS=(Microsoft.DataFactory Microsoft.Insights Microsoft.AlertsManagement Microsoft.Consumption Microsoft.CostManagement Microsoft.Portal)
+# Providers usados no desafio (Microsoft.CloudShell é exigido pela sessão efêmera do Cloud Shell). Registrar é gratuito.
+PROVIDERS=(Microsoft.DataFactory Microsoft.Insights Microsoft.AlertsManagement Microsoft.Consumption Microsoft.CostManagement Microsoft.Portal Microsoft.CloudShell)
 
 info "Verificando providers..."
 for p in "${PROVIDERS[@]}"; do

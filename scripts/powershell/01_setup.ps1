@@ -3,7 +3,7 @@
 . "$PSScriptRoot\_common.ps1"
 Assert-Subscription
 
-$providers = 'Microsoft.DataFactory','Microsoft.Insights','Microsoft.AlertsManagement','Microsoft.Consumption','Microsoft.CostManagement','Microsoft.Portal'
+$providers = 'Microsoft.DataFactory','Microsoft.Insights','Microsoft.AlertsManagement','Microsoft.Consumption','Microsoft.CostManagement','Microsoft.Portal','Microsoft.CloudShell'
 foreach ($p in $providers) {
   $state = & az provider show --namespace $p --query registrationState -o tsv 2>$null
   if ($state -eq 'Registered') { Write-Ok "${p}: Registered" }
