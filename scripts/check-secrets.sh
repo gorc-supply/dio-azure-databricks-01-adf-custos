@@ -23,7 +23,8 @@ check() {
 }
 
 staged=$(git diff --cached -U0 -- . ":!scripts/check-secrets.sh" | grep -E '^\+' | grep -vE '^\+\+\+' || true)
-tracked=$(git ls-files -z -- . ":!scripts/check-secrets.sh" | xargs -0 cat 2>/dev/null || true)
+# grep -I ignora binários (PNGs); prints são conferidos visualmente e por OCR (tools/screenshots/verify.py)
+tracked=$(git ls-files -z -- . ":!scripts/check-secrets.sh" | xargs -0 grep -Ih "" 2>/dev/null || true)
 
 for src_name in staged tracked; do
   src="${!src_name}"

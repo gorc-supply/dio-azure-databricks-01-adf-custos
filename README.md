@@ -60,12 +60,12 @@ Fiz tudo por código (ARM + Azure CLI) e uso o portal para conferir e documentar
 **1. Conferir a assinatura.** Antes de qualquer coisa, o `01_setup` confere se a assinatura ativa é a `Azure subscription 1` e se está habilitada, registra os providers necessários e instala a extensão `datafactory` do Azure CLI. Todo script que cria recurso começa com essa mesma trava.
 
 ![Visão geral da assinatura no portal, com status ativo e o painel de serviços gratuitos](images/01-assinatura.png)
-*A avaliação gratuita com o crédito restante e os serviços gratuitos de 12 meses. O aviso de upgrade para Pay-As-You-Go aparece aqui, e eu não clico nele.*
+*A avaliação gratuita: o aviso de crédito de US$ 200 que expira em 30 dias, o botão verde "Atualizar" (o upgrade para Pay-As-You-Go, que eu não clico) e os serviços gratuitos de 12 meses ainda zerados.*
 
 **2. Grupo de recursos e Data Factory.** O `02_deploy_infra` cria o grupo `rg-dio-dbx-dev-brs-001` com as sete tags e implanta o [azuredeploy.json](infra/arm/azuredeploy.json): o Data Factory com identidade gerenciada e o pipeline `pl_demo_wait`. Antes de criar, roda `validate` e `what-if`.
 
 ![Grupo de recursos com as tags expandidas](images/02-grupo-recursos-tags.png)
-*As tags, inclusive `expira-em`, aparecem no grupo e em cada recurso.*
+*As sete tags do grupo, inclusive `expira-em : 2026-11-29`, e os quatro recursos do desafio. O grupo tem `criado-via : azure-cli` porque nasceu no `az group create`; os recursos têm `arm-template`.*
 
 ![Visão geral do Data Factory](images/03-adf-visao-geral.png)
 *O factory em Brazil South. Parado, ele não gera custo de execução.*
@@ -78,32 +78,32 @@ Fiz tudo por código (ARM + Azure CLI) e uso o portal para conferir e documentar
 **4. Execuções.** O `03_run_pipeline 3` dispara três execuções e espera cada uma terminar.
 
 ![Execuções do pipeline no monitor do ADF Studio](images/05-adf-execucoes.png)
-*As três execuções. Cada uma conta como duas execuções de atividade na cobrança.*
+*As três execuções disparadas pelo script, todas com sucesso, de 13 a 14 segundos cada. Cada uma conta como duas execuções de atividade na cobrança.*
 
 ![Métricas de execuções com sucesso e falha](images/06-metricas.png)
-*Métricas nativas do ADF, sem Log Analytics: é isso que alimenta o alerta e o dashboard sem custo de ingestão de log.*
+*Métricas nativas do ADF nas últimas 24 h: 3 execuções com sucesso, 0 com falha. Sem Log Analytics, sem custo de ingestão de log. O aviso no canto mostra o crédito restante da avaliação: R$ 1.075,17.*
 
 **5. Monitoramento e custos.** O `04_monitoring` implanta o [monitoring.json](infra/arm/monitoring.json) no grupo (Action Group, alerta, budget de R$ 10 e dashboard) e o [budget-subscription.json](infra/arm/budget-subscription.json) na assinatura. O e-mail dos alertas é lido da conta logada na hora e só existe em arquivos locais ignorados pelo Git.
 
 ![Regra de alerta e grupo de ações](images/07-alerta.png)
-*Qualquer execução com falha em 5 minutos dispara um e-mail.*
+*Qualquer execução com falha em 5 minutos dispara um e-mail pelo `ag-dio-dbx-dev-glb-001`. O portal estima US$ 0,10/mês para a única série monitorada, mas a tabela de preços (Retail Prices API) dá as 10 primeiras séries do mês de graça; o valor real aparece na Análise de custos.*
 
 ![Lista de orçamentos com os dois budgets](images/08-budget.png)
-*Budget da assinatura (R$ 25) e do grupo (R$ 10), com avisos em 50%, 80% e 100% do real e 100% do previsto.*
+*Os dois budgets no escopo da assinatura: o do grupo (R$ 10) e o da assinatura (R$ 25), ambos mensais e com gasto avaliado de R$ 0,00 no dia. Cada um avisa em 50%, 80% e 100% do real e em 100% do previsto.*
 
 ![Análise de custo do grupo de recursos](images/09-analise-custos.png)
-*O dado de custo chega com horas de atraso; zerado logo após o deploy é o comportamento esperado.*
+*No dia do deploy, o portal não conseguia carregar a análise de custo do grupo ("Não é possível carregar", nas duas tentativas), e a API de custos também não tinha nenhuma linha. É o atraso do dado de custo numa assinatura recém-usada; o consumo real fica para a conferência do dia seguinte, na visão da assinatura.*
 
 ![Dashboard personalizado do desafio](images/10-dashboard.png)
-*O painel criado pelo ARM: atalhos de custo, métricas de sucesso e falha e a lista de recursos do grupo.*
+*O painel criado pelo `monitoring.json`, sem nenhum clique: atalhos de custo, 3 execuções com sucesso e 0 com falha, 6 execuções de atividade e a lista de recursos do grupo.*
 
 **6. IaC e Cloud Shell.** Cada deploy deixa um registro no grupo. Os scripts rodam no Cloud Shell em sessão efêmera, sem conta de armazenamento.
 
 ![Implantações do grupo de recursos](images/11-arm-template.png)
-*As implantações feitas pelos templates.*
+*As duas implantações de grupo feitas pelos templates (`adf-…` e `monitoring-…`), ambas concluídas em cerca de 10 segundos. O budget da assinatura é uma implantação de escopo de assinatura e não aparece aqui.*
 
 ![Cloud Shell rodando os scripts do projeto](images/12-cloud-shell.png)
-*`git clone` do repositório e os scripts rodando direto no Cloud Shell.*
+*Cloud Shell em sessão efêmera, sem conta de armazenamento: `git clone` do repositório público, `01_setup.sh` conferindo a assinatura e os providers, e a lista dos recursos do grupo. A lista usa o endpoint REST do grupo porque o `az resource list` demorou a enxergar os recursos recém-criados.*
 
 ## Nomenclatura e tags
 
