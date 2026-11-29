@@ -1,0 +1,301 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Desafio DIO Azure Databricks #1: Action Group (e-mail), alerta de métrica do ADF (execuções com falha > 0), budget do grupo de recursos (R$ 10/mês) e dashboard do portal. Escopo: grupo de recursos. Depende do azuredeploy.json já implantado."
+  },
+  "parameters": {
+    "factoryName": {
+      "type": "string",
+      "defaultValue": "adf-dio-dbx-dev-brs-001"
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]"
+    },
+    "alertEmail": {
+      "type": "string",
+      "metadata": { "description": "E-mail que recebe alerta e budget. Lido em tempo de execução (az account show) e gravado só no arquivo .local.json." }
+    },
+    "actionGroupName": {
+      "type": "string",
+      "defaultValue": "ag-dio-dbx-dev-glb-001"
+    },
+    "actionGroupShortName": {
+      "type": "string",
+      "defaultValue": "ag-diodbx",
+      "maxLength": 12
+    },
+    "alertName": {
+      "type": "string",
+      "defaultValue": "alert-adf-falhas-dio-dbx-dev-brs-001"
+    },
+    "dashboardName": {
+      "type": "string",
+      "defaultValue": "dash-dio-dbx-dev-brs-001",
+      "maxLength": 24
+    },
+    "dashboardTitle": {
+      "type": "string",
+      "defaultValue": "DIO Databricks 01 - ADF e custos"
+    },
+    "budgetName": {
+      "type": "string",
+      "defaultValue": "budget-dio-dbx-dev-brs-001"
+    },
+    "budgetAmount": {
+      "type": "int",
+      "defaultValue": 10,
+      "minValue": 1,
+      "metadata": { "description": "Valor mensal na moeda de cobrança (BRL)." }
+    },
+    "budgetStartDate": {
+      "type": "string",
+      "defaultValue": "[utcNow('yyyy-MM-01')]"
+    },
+    "tags": {
+      "type": "object"
+    }
+  },
+  "variables": {
+    "factoryId": "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]",
+    "actionGroupId": "[resourceId('Microsoft.Insights/actionGroups', parameters('actionGroupName'))]",
+    "budgetStart": "[if(contains(parameters('budgetStartDate'), 'T'), parameters('budgetStartDate'), format('{0}T00:00:00Z', parameters('budgetStartDate')))]",
+    "costAnalysisUrl": "[format('https://portal.azure.com/#@/resource{0}/costanalysis', resourceGroup().id)]",
+    "budgetsUrl": "[format('https://portal.azure.com/#@/resource{0}/budgets', resourceGroup().id)]",
+    "adfStudioUrl": "[format('https://adf.azure.com/en/monitoring/pipelineruns?factory={0}', uriComponent(variables('factoryId')))]",
+    "dashboardTags": "[union(parameters('tags'), createObject('hidden-title', parameters('dashboardTitle')))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Insights/actionGroups",
+      "apiVersion": "2023-01-01",
+      "name": "[parameters('actionGroupName')]",
+      "location": "global",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "groupShortName": "[parameters('actionGroupShortName')]",
+        "enabled": true,
+        "emailReceivers": [
+          {
+            "name": "email-dono",
+            "emailAddress": "[parameters('alertEmail')]",
+            "useCommonAlertSchema": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Insights/metricAlerts",
+      "apiVersion": "2018-03-01",
+      "name": "[parameters('alertName')]",
+      "location": "global",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[variables('actionGroupId')]"
+      ],
+      "properties": {
+        "description": "Dispara quando qualquer execução de pipeline do ADF falha (PipelineFailedRuns > 0 em 5 minutos).",
+        "severity": 2,
+        "enabled": true,
+        "scopes": [ "[variables('factoryId')]" ],
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT5M",
+        "autoMitigate": true,
+        "criteria": {
+          "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria",
+          "allOf": [
+            {
+              "name": "execucoes_com_falha",
+              "criterionType": "StaticThresholdCriterion",
+              "metricNamespace": "Microsoft.DataFactory/factories",
+              "metricName": "PipelineFailedRuns",
+              "operator": "GreaterThan",
+              "threshold": 0,
+              "timeAggregation": "Total"
+            }
+          ]
+        },
+        "actions": [
+          { "actionGroupId": "[variables('actionGroupId')]" }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Consumption/budgets",
+      "apiVersion": "2024-08-01",
+      "name": "[parameters('budgetName')]",
+      "dependsOn": [
+        "[variables('actionGroupId')]"
+      ],
+      "properties": {
+        "category": "Cost",
+        "amount": "[parameters('budgetAmount')]",
+        "timeGrain": "Monthly",
+        "timePeriod": {
+          "startDate": "[variables('budgetStart')]"
+        },
+        "notifications": {
+          "real_50_pct": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 50,
+            "thresholdType": "Actual",
+            "contactEmails": [ "[parameters('alertEmail')]" ],
+            "contactGroups": [ "[variables('actionGroupId')]" ],
+            "locale": "pt-br"
+          },
+          "real_80_pct": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 80,
+            "thresholdType": "Actual",
+            "contactEmails": [ "[parameters('alertEmail')]" ],
+            "contactGroups": [ "[variables('actionGroupId')]" ],
+            "locale": "pt-br"
+          },
+          "real_100_pct": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 100,
+            "thresholdType": "Actual",
+            "contactEmails": [ "[parameters('alertEmail')]" ],
+            "contactGroups": [ "[variables('actionGroupId')]" ],
+            "locale": "pt-br"
+          },
+          "previsto_100_pct": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 100,
+            "thresholdType": "Forecasted",
+            "contactEmails": [ "[parameters('alertEmail')]" ],
+            "contactGroups": [ "[variables('actionGroupId')]" ],
+            "locale": "pt-br"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Portal/dashboards",
+      "apiVersion": "2022-12-01-preview",
+      "name": "[parameters('dashboardName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('dashboardTags')]",
+      "properties": {
+        "lenses": [
+          {
+            "order": 0,
+            "parts": [
+              {
+                "position": { "x": 0, "y": 0, "colSpan": 6, "rowSpan": 4 },
+                "metadata": {
+                  "inputs": [],
+                  "type": "Extension/HubsExtension/PartType/MarkdownPart",
+                  "settings": {
+                    "content": {
+                      "settings": {
+                        "title": "Desafio 01 - ADF e custos",
+                        "subtitle": "[resourceGroup().name]",
+                        "content": "[format('Painel do primeiro desafio da série DIO Azure Databricks.\r\n\r\n**Atalhos**\r\n\r\n- [Análise de custos do grupo]({0})\r\n- [Budgets do grupo]({1})\r\n- [Execuções no ADF Studio]({2})\r\n\r\nBudget do grupo: **R$ {3}/mês**. Alerta: qualquer pipeline com falha.\r\n\r\n_Os dados de custo podem levar de 8 a 24 horas para aparecer._', variables('costAnalysisUrl'), variables('budgetsUrl'), variables('adfStudioUrl'), parameters('budgetAmount'))]",
+                        "markdownUri": null
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "position": { "x": 6, "y": 0, "colSpan": 6, "rowSpan": 4 },
+                "metadata": {
+                  "inputs": [
+                    {
+                      "name": "queryInputs",
+                      "value": {
+                        "timespan": { "duration": "PT24H" },
+                        "id": "[variables('factoryId')]",
+                        "chartType": 0,
+                        "metrics": [
+                          { "name": "PipelineSucceededRuns", "resourceId": "[variables('factoryId')]" }
+                        ]
+                      }
+                    }
+                  ],
+                  "type": "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart"
+                }
+              },
+              {
+                "position": { "x": 12, "y": 0, "colSpan": 6, "rowSpan": 4 },
+                "metadata": {
+                  "inputs": [
+                    {
+                      "name": "queryInputs",
+                      "value": {
+                        "timespan": { "duration": "PT24H" },
+                        "id": "[variables('factoryId')]",
+                        "chartType": 0,
+                        "metrics": [
+                          { "name": "PipelineFailedRuns", "resourceId": "[variables('factoryId')]" }
+                        ]
+                      }
+                    }
+                  ],
+                  "type": "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart"
+                }
+              },
+              {
+                "position": { "x": 0, "y": 4, "colSpan": 6, "rowSpan": 4 },
+                "metadata": {
+                  "inputs": [
+                    { "name": "resourceGroup", "isOptional": true },
+                    { "name": "id", "value": "[resourceGroup().id]", "isOptional": true }
+                  ],
+                  "type": "Extension/HubsExtension/PartType/ResourceGroupMapPinnedPart"
+                }
+              },
+              {
+                "position": { "x": 6, "y": 4, "colSpan": 12, "rowSpan": 4 },
+                "metadata": {
+                  "inputs": [
+                    {
+                      "name": "queryInputs",
+                      "value": {
+                        "timespan": { "duration": "PT24H" },
+                        "id": "[variables('factoryId')]",
+                        "chartType": 0,
+                        "metrics": [
+                          { "name": "ActivitySucceededRuns", "resourceId": "[variables('factoryId')]" },
+                          { "name": "ActivityFailedRuns", "resourceId": "[variables('factoryId')]" }
+                        ]
+                      }
+                    }
+                  ],
+                  "type": "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart"
+                }
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "model": {}
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "actionGroupId": {
+      "type": "string",
+      "value": "[variables('actionGroupId')]"
+    },
+    "alertName": {
+      "type": "string",
+      "value": "[parameters('alertName')]"
+    },
+    "budgetName": {
+      "type": "string",
+      "value": "[parameters('budgetName')]"
+    },
+    "dashboardName": {
+      "type": "string",
+      "value": "[parameters('dashboardName')]"
+    }
+  }
+}

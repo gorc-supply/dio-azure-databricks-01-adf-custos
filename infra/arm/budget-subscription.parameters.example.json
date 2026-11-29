@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "budgetName": {
+      "value": "budget-dio-dbx-sub-glb-000"
+    },
+    "amount": {
+      "value": 25
+    },
+    "startDate": {
+      "value": "AAAA-MM-01"
+    },
+    "contactEmails": {
+      "value": [
+        "<email-da-conta-logada>"
+      ]
+    },
+    "locale": {
+      "value": "pt-br"
+    }
+  }
+}

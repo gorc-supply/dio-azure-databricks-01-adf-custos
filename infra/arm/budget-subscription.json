@@ -1,0 +1,92 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Budget PERMANENTE no escopo da assinatura (R$ 25/mês), alarme da série inteira de desafios. Deploy com az deployment sub create. Não é apagado pelo 99_cleanup."
+  },
+  "parameters": {
+    "budgetName": {
+      "type": "string",
+      "defaultValue": "budget-dio-dbx-sub-glb-000"
+    },
+    "amount": {
+      "type": "int",
+      "defaultValue": 25,
+      "minValue": 1,
+      "metadata": { "description": "Valor mensal na moeda de cobrança da conta (BRL)." }
+    },
+    "startDate": {
+      "type": "string",
+      "defaultValue": "[utcNow('yyyy-MM-01')]",
+      "metadata": { "description": "Primeiro dia do mês (AAAA-MM-01). Os scripts reaproveitam a data do budget existente para manter idempotência." }
+    },
+    "contactEmails": {
+      "type": "array",
+      "minLength": 1,
+      "metadata": { "description": "Destinatários. Preenchido em tempo de execução com o usuário logado; nunca versionado." }
+    },
+    "locale": {
+      "type": "string",
+      "defaultValue": "pt-br",
+      "allowedValues": [ "pt-br", "en-us" ]
+    }
+  },
+  "variables": {
+    "startDateFull": "[if(contains(parameters('startDate'), 'T'), parameters('startDate'), format('{0}T00:00:00Z', parameters('startDate')))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Consumption/budgets",
+      "apiVersion": "2024-08-01",
+      "name": "[parameters('budgetName')]",
+      "properties": {
+        "category": "Cost",
+        "amount": "[parameters('amount')]",
+        "timeGrain": "Monthly",
+        "timePeriod": {
+          "startDate": "[variables('startDateFull')]"
+        },
+        "notifications": {
+          "real_50_pct": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 50,
+            "thresholdType": "Actual",
+            "contactEmails": "[parameters('contactEmails')]",
+            "locale": "[parameters('locale')]"
+          },
+          "real_80_pct": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 80,
+            "thresholdType": "Actual",
+            "contactEmails": "[parameters('contactEmails')]",
+            "locale": "[parameters('locale')]"
+          },
+          "real_100_pct": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 100,
+            "thresholdType": "Actual",
+            "contactEmails": "[parameters('contactEmails')]",
+            "locale": "[parameters('locale')]"
+          },
+          "previsto_100_pct": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 100,
+            "thresholdType": "Forecasted",
+            "contactEmails": "[parameters('contactEmails')]",
+            "locale": "[parameters('locale')]"
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "budgetId": {
+      "type": "string",
+      "value": "[subscriptionResourceId('Microsoft.Consumption/budgets', parameters('budgetName'))]"
+    }
+  }
+}

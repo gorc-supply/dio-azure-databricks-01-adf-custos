@@ -1,0 +1,71 @@
+# Validação offline dos templates ARM
+# Gerado em 2026-11-29T13:08:53Z por: node scripts/validate-arm-offline.js
+# A validação real (az deployment group/sub validate + what-if) roda dentro dos scripts 02 e 04.
+
+# azuredeploy.json
+  OK    JSON válido
+  OK    $schema de escopo resourceGroup
+  OK    contentVersion presente
+  OK    10 expressões ARM com parênteses balanceados
+  OK    parâmetros (5) e variáveis (0) consistentes
+  OK    Microsoft.DataFactory/factories@2018-06-01
+  OK    ADF com identidade gerenciada
+  OK    ADF com tags
+  OK    Microsoft.DataFactory/factories/pipelines@2018-06-01
+  OK    pipeline: Wait + SetVariable
+  OK    azuredeploy.parameters.example.json compatível
+  OK    obrigatórios cobertos: tags
+  OK    7 tags obrigatórias presentes
+
+# monitoring.json
+  OK    JSON válido
+  OK    $schema de escopo resourceGroup
+  OK    contentVersion presente
+  OK    47 expressões ARM com parênteses balanceados
+  OK    parâmetros (12) e variáveis (7) consistentes
+  OK    Microsoft.Insights/actionGroups@2023-01-01
+  OK    Microsoft.Insights/metricAlerts@2018-03-01
+  OK    alerta: PipelineFailedRuns > 0
+  OK    Microsoft.Consumption/budgets@2024-08-01
+  OK    budget com 4 notificações (máx. 5)
+  OK    limites 50/80/100 real + 100 previsto
+  OK    timeGrain Monthly
+  OK    Microsoft.Portal/dashboards@2022-12-01-preview
+  OK    dashboard com 5 tiles
+  OK    monitoring.parameters.example.json compatível
+  OK    obrigatórios cobertos: alertEmail, tags
+  OK    7 tags obrigatórias presentes
+
+# dashboard.json
+  OK    JSON válido
+  OK    $schema de escopo resourceGroup
+  OK    contentVersion presente
+  OK    20 expressões ARM com parênteses balanceados
+  OK    parâmetros (6) e variáveis (5) consistentes
+  OK    Microsoft.Portal/dashboards@2022-12-01-preview
+  OK    dashboard com 5 tiles
+  OK    dashboard.parameters.example.json compatível
+  OK    obrigatórios cobertos: tags
+  OK    7 tags obrigatórias presentes
+
+# budget-subscription.json
+  OK    JSON válido
+  OK    $schema de escopo subscription
+  OK    contentVersion presente
+  OK    14 expressões ARM com parênteses balanceados
+  OK    parâmetros (5) e variáveis (1) consistentes
+  OK    Microsoft.Consumption/budgets@2024-08-01
+  OK    budget com 4 notificações (máx. 5)
+  OK    limites 50/80/100 real + 100 previsto
+  OK    timeGrain Monthly
+  OK    budget-subscription.parameters.example.json compatível
+  OK    obrigatórios cobertos: contactEmails
+
+# nomes
+  OK    adf: adf-dio-dbx-dev-brs-001 (23/63)
+  OK    dashboard: dash-dio-dbx-dev-brs-001 (24/24)
+  OK    agShort: ag-diodbx (9/12)
+  OK    storageReservado: stdiodbxdevbrs002 (17/24)
+  OK    keyVaultReservado: kv-dio-dbx-dev-brs-002 (22/24)
+
+Resultado: APROVADO

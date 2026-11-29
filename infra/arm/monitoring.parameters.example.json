@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": {
+      "value": "adf-dio-dbx-dev-brs-001"
+    },
+    "alertEmail": {
+      "value": "<email-da-conta-logada>"
+    },
+    "actionGroupName": {
+      "value": "ag-dio-dbx-dev-glb-001"
+    },
+    "actionGroupShortName": {
+      "value": "ag-diodbx"
+    },
+    "alertName": {
+      "value": "alert-adf-falhas-dio-dbx-dev-brs-001"
+    },
+    "dashboardName": {
+      "value": "dash-dio-dbx-dev-brs-001"
+    },
+    "budgetName": {
+      "value": "budget-dio-dbx-dev-brs-001"
+    },
+    "budgetAmount": {
+      "value": 10
+    },
+    "budgetStartDate": {
+      "value": "AAAA-MM-01"
+    },
+    "tags": {
+      "value": {
+        "projeto": "dio-azure-databricks",
+        "ambiente": "dev",
+        "dono": "gorc-supply",
+        "centro-de-custo": "cc-estudos-dados",
+        "desafio": "01",
+        "criado-via": "arm-template",
+        "expira-em": "AAAA-MM-DD"
+      }
+    }
+  }
+}

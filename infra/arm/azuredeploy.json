@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Desafio DIO Azure Databricks #1: Azure Data Factory com identidade gerenciada, tags e o pipeline de teste pl_demo_wait (Wait curto + Set Variable). Escopo: grupo de recursos."
+  },
+  "parameters": {
+    "factoryName": {
+      "type": "string",
+      "defaultValue": "adf-dio-dbx-dev-brs-001",
+      "minLength": 3,
+      "maxLength": 63,
+      "metadata": { "description": "Nome globalmente único do Data Factory (<tipo>-<projeto>-<ambiente>-<região>-<sequencial>)." }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]",
+      "metadata": { "description": "Região do Data Factory. Padrão: a mesma do grupo (brazilsouth)." }
+    },
+    "pipelineName": {
+      "type": "string",
+      "defaultValue": "pl_demo_wait"
+    },
+    "waitSeconds": {
+      "type": "int",
+      "defaultValue": 5,
+      "minValue": 1,
+      "maxValue": 30,
+      "metadata": { "description": "Duração da atividade Wait. Curta de propósito: o pipeline existe só para gerar execuções e métricas." }
+    },
+    "tags": {
+      "type": "object",
+      "metadata": { "description": "Tags obrigatórias: projeto, ambiente, dono, centro-de-custo, desafio, criado-via, expira-em." }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DataFactory/factories",
+      "apiVersion": "2018-06-01",
+      "name": "[parameters('factoryName')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "publicNetworkAccess": "Enabled"
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/{1}', parameters('factoryName'), parameters('pipelineName'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]"
+      ],
+      "properties": {
+        "description": "Pipeline de demonstração: espera alguns segundos e grava o RunId numa variável. Não lê nem grava dados, não usa linked service nem dataset.",
+        "variables": {
+          "status": {
+            "type": "String",
+            "defaultValue": "pendente"
+          }
+        },
+        "activities": [
+          {
+            "name": "wait_curto",
+            "type": "Wait",
+            "description": "Espera curta para simular processamento.",
+            "dependsOn": [],
+            "userProperties": [],
+            "typeProperties": {
+              "waitTimeInSeconds": "[parameters('waitSeconds')]"
+            }
+          },
+          {
+            "name": "set_status",
+            "type": "SetVariable",
+            "description": "Registra o RunId da execução na variável status.",
+            "dependsOn": [
+              {
+                "activity": "wait_curto",
+                "dependencyConditions": [ "Succeeded" ]
+              }
+            ],
+            "userProperties": [],
+            "typeProperties": {
+              "variableName": "status",
+              "value": {
+                "value": "@concat('ok-', pipeline().RunId)",
+                "type": "Expression"
+              }
+            }
+          }
+        ],
+        "annotations": [ "dio", "desafio-01", "demo" ]
+      }
+    }
+  ],
+  "outputs": {
+    "factoryId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]"
+    },
+    "factoryName": {
+      "type": "string",
+      "value": "[parameters('factoryName')]"
+    },
+    "pipelineName": {
+      "type": "string",
+      "value": "[parameters('pipelineName')]"
+    }
+  }
+}

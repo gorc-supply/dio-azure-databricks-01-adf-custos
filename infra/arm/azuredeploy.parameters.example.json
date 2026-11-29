@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": {
+      "value": "adf-dio-dbx-dev-brs-001"
+    },
+    "location": {
+      "value": "brazilsouth"
+    },
+    "pipelineName": {
+      "value": "pl_demo_wait"
+    },
+    "waitSeconds": {
+      "value": 5
+    },
+    "tags": {
+      "value": {
+        "projeto": "dio-azure-databricks",
+        "ambiente": "dev",
+        "dono": "gorc-supply",
+        "centro-de-custo": "cc-estudos-dados",
+        "desafio": "01",
+        "criado-via": "arm-template",
+        "expira-em": "AAAA-MM-DD"
+      }
+    }
+  }
+}
