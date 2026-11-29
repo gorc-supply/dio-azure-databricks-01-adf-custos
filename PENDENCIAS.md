@@ -13,7 +13,7 @@ Atualizado em 29/11/2026.
 | 4 | Execução | **Bloqueada** | depende do Azure CLI + `az login` (itens 1 a 3 abaixo) |
 | 5 | Export e custos | **Parcial** | [custos.md](docs/custos.md) com preços oficiais e estimativa; export e comparação final dependem da fase 4 |
 | 6 | Documentação | Concluída | README com espaço para os 13 prints, checklist, referências, passo a passo do portal |
-| 7 | Publicação | Concluída | repo público, 7 pushes, `check-secrets.sh` aprovado antes de cada um |
+| 7 | Publicação | Concluída | repo público, commits semânticos publicados, `check-secrets.sh` aprovado antes de cada push |
 | 8 | Divulgação | Concluída (rascunho) | [post](docs/portfolio/linkedin-post.md) e [card](docs/portfolio/card-site.md), para publicar depois dos prints |
 | 9 | Relatório | Concluída | este arquivo |
 
