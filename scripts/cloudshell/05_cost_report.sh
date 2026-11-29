@@ -35,7 +35,7 @@ cost_query() { # <escopo> -> linhas "servico<TAB>custo<TAB>moeda"
   for scope_name in "$RG_SCOPE|$BUDGET_RG_NAME" "$SUB_SCOPE|$BUDGET_SUB_NAME"; do
     az rest --method get \
       --url "https://management.azure.com${scope_name%%|*}/providers/Microsoft.Consumption/budgets/${scope_name##*|}?api-version=2024-08-01" \
-      --query '[name, properties.amount, properties.currentSpend.amount, properties.currentSpend.unit]' -o tsv 2>/dev/null \
+      --query '[[name, properties.amount, properties.currentSpend.amount, properties.currentSpend.unit]]' -o tsv 2>/dev/null \
       | awk -F'\t' '{printf "  %-30s limite=%s gasto_atual=%s %s\n", $1, $2, $3, $4}' || echo "  ${scope_name##*|}: não encontrado"
   done
 } | tee /dev/stderr | save_evidence "05-custos-$(date -u +%Y%m%d-%H%M).txt"
@@ -44,9 +44,17 @@ cost_query() { # <escopo> -> linhas "servico<TAB>custo<TAB>moeda"
 EXPORT_DIR="$REPO_ROOT/infra/exported"
 mkdir -p "$EXPORT_DIR"
 info "Exportando template do grupo (az group export)..."
-az group export --name "$RG_NAME" 2>/dev/null \
-  | sanitize >"$EXPORT_DIR/rg-export.json" \
-  && ok "Template exportado (sanitizado): infra/exported/rg-export.json" \
-  || warn "Falha no export. Tente de novo ou use o portal: Grupo > Exportar modelo."
+# Grava num temporário e só substitui o arquivo final se o export der certo.
+EXPORT_TMP="$(mktemp)"
+if az group export --name "$RG_NAME" 2>"$EXPORT_TMP.err" | to_utf8 | sanitize >"$EXPORT_TMP" && [[ -s "$EXPORT_TMP" ]]; then
+  mv "$EXPORT_TMP" "$EXPORT_DIR/rg-export.json"
+  ok "Template exportado (sanitizado): infra/exported/rg-export.json"
+  # Avisos do export (recursos que o Azure não consegue exportar) também viram evidência
+  [[ -s "$EXPORT_TMP.err" ]] && save_evidence "05-export-avisos.txt" <"$EXPORT_TMP.err"
+else
+  warn "Falha no export. Tente de novo ou use o portal: Grupo > Exportar modelo."
+  rm -f "$EXPORT_TMP"
+fi
+rm -f "$EXPORT_TMP.err"
 
 ok "Relatório pronto. Revise evidencias/ e infra/exported/ antes do commit (bash scripts/check-secrets.sh)."

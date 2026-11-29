@@ -14,7 +14,7 @@ if [[ "$(az group exists -n "$RG_NAME")" != "true" ]]; then
 fi
 
 info "Recursos que serão apagados junto com $RG_NAME:"
-az resource list -g "$RG_NAME" --query '[].{nome:name, tipo:type}' -o table
+list_rg_resources "$RG_NAME"
 
 if [[ "${1:-}" != "--yes" ]]; then
   read -r -p "Digite o nome do grupo para confirmar ($RG_NAME): " answer

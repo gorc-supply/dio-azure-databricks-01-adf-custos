@@ -41,7 +41,7 @@ $dep2 = Invoke-Az deployment sub create --location $Location --name ('budget-sub
 Save-Evidence '04-deploy-budget-sub.json' $dep2
 
 # ------------------------------------------------------------------ conferência
-$out = @('== Recursos no grupo ==', (Invoke-Az resource list -g $RgName --query '[].{nome:name, tipo:type, local:location}' -o table | Out-String), '== Alerta ==')
+$out = @('== Recursos no grupo ==', (Get-RgResourcesTable $RgName | Out-String), '== Alerta ==')
 $out += (Invoke-Az monitor metrics alert show -g $RgName -n $AlertName --query '{nome:name, ativo:enabled, severidade:severity, janela:windowSize, criterio:criteria.allOf[0].metricName, operador:criteria.allOf[0].operator, limite:criteria.allOf[0].threshold}' -o json | Out-String)
 $out += '== Budgets =='
 foreach ($pair in @(@($rgScope, $BudgetRgName), @($subScope, $BudgetSubName))) {

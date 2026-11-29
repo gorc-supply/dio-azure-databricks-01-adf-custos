@@ -85,10 +85,21 @@ sanitize() {
   sed -E "${s[@]}"
 }
 
-# save_evidence <arquivo> : lê stdin, sanitiza e grava em evidencias/<arquivo>
+# No Windows (Git Bash) o az escreve em cp1252; no Cloud Shell (Linux) já sai em UTF-8.
+# Normaliza linha a linha: linha UTF-8 válida passa intacta, o resto é convertido de CP1252.
+to_utf8() {
+  if ! command -v iconv >/dev/null 2>&1; then cat; return; fi
+  local l
+  while IFS= read -r l || [[ -n "$l" ]]; do
+    if printf '%s' "$l" | iconv -f UTF-8 -t UTF-8 >/dev/null 2>&1; then printf '%s\n' "$l"
+    else printf '%s\n' "$l" | iconv -f CP1252 -t UTF-8; fi
+  done
+}
+
+# save_evidence <arquivo> : lê stdin, normaliza para UTF-8, sanitiza e grava em evidencias/<arquivo>
 save_evidence() {
   local file="$EVID_DIR/$1"
-  { echo "# $(date -u +%FT%TZ) | gerado por $(basename "$0") | saída sanitizada"; sanitize; } >"$file"
+  { echo "# $(date -u +%FT%TZ) | gerado por $(basename "$0") | saída sanitizada"; to_utf8 | sanitize; } >"$file"
   ok "Evidência salva: evidencias/$1"
 }
 
@@ -114,6 +125,14 @@ alert_email() {
   [[ "$e" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] \
     || die "Não consegui ler um e-mail válido da conta logada. Defina ALERT_EMAIL no .env."
   printf '%s' "$e"
+}
+
+# Lista os recursos do grupo pelo endpoint do próprio grupo. O `az resource list` usa o endpoint
+# da assinatura com $filter, que demora a enxergar recursos recém-criados (volta vazio por um tempo).
+list_rg_resources() { # <nome-do-grupo>
+  az rest --method get \
+    --url "https://management.azure.com/subscriptions/$SUB_ID/resourceGroups/$1/resources?api-version=2021-04-01" \
+    --query 'value[].{nome:name, tipo:type, local:location}' -o table
 }
 
 # startDate de um budget existente (para reimplantar sem mudar a data), ou o 1º dia do mês atual

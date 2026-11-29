@@ -131,3 +131,9 @@ function Get-BudgetStartDate([string]$Scope, [string]$Name) {
   $global:LASTEXITCODE = 0
   return (Get-Date -Format 'yyyy-MM-01')
 }
+
+# Lista os recursos do grupo pelo endpoint do próprio grupo. O `az resource list` usa o endpoint
+# da assinatura com $filter, que demora a enxergar recursos recém-criados (volta vazio por um tempo).
+function Get-RgResourcesTable([string]$Rg) {
+  Invoke-Az rest --method get --url "https://management.azure.com/subscriptions/$($script:SubId)/resourceGroups/$Rg/resources?api-version=2021-04-01" --query 'value[].{nome:name, tipo:type, local:location}' -o table
+}

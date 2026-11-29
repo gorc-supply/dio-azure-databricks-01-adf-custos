@@ -33,7 +33,7 @@ done
   printf '%-6s %-10s %-22s %-22s %s\n' "run" "status" "inicio (UTC)" "fim (UTC)" "duracao_ms"
   for idx in "${!RUN_IDS[@]}"; do
     az datafactory pipeline-run show -g "$RG_NAME" --factory-name "$ADF_NAME" --run-id "${RUN_IDS[$idx]}" \
-      --query '[status, runStart, runEnd, durationInMs]' -o tsv \
+      --query '[[status, runStart, runEnd, durationInMs]]' -o tsv \
       | awk -v r="run-$((idx + 1))" -F'\t' '{printf "%-6s %-10s %-22s %-22s %s\n", r, $1, substr($2,1,19), substr($3,1,19), $4}'
   done
   echo

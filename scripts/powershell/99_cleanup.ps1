@@ -8,7 +8,7 @@ Assert-Subscription
 if ((& az group exists -n $RgName) -ne 'true') { Write-Ok "Grupo $RgName já não existe. Nada a fazer."; exit 0 }
 
 Write-Info "Recursos que serão apagados junto com ${RgName}:"
-Invoke-Az resource list -g $RgName --query '[].{nome:name, tipo:type}' -o table | Write-Host
+Get-RgResourcesTable $RgName | Write-Host
 
 if (-not $Yes) {
   $answer = Read-Host "Digite o nome do grupo para confirmar ($RgName)"

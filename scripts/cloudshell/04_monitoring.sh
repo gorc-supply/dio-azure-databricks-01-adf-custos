@@ -84,7 +84,7 @@ az deployment sub create --location "$LOCATION" --name "budget-sub-$(date -u +%Y
 # ------------------------------------------------------------------ conferência
 {
   echo "== Recursos no grupo =="
-  az resource list -g "$RG_NAME" --query '[].{nome:name, tipo:type, local:location}' -o table
+  list_rg_resources "$RG_NAME"
   echo
   echo "== Alerta =="
   az monitor metrics alert show -g "$RG_NAME" -n "$ALERT_NAME" \
