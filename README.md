@@ -1,5 +1,7 @@
 # Azure Data Factory com governança de custos numa conta de avaliação gratuita
 
+> **Série DIO Azure Databricks:** **1 · custos** (este) · [2 · redundância](https://github.com/gorc-supply/dio-azure-databricks-02-adf-redundancia) · [3 · notebooks e DevOps](https://github.com/gorc-supply/dio-azure-databricks-03-notebooks-devops) · [4 · ADF no Azure DevOps](https://github.com/gorc-supply/dio-azure-databricks-04-adf-devops)
+
 DIO · Azure Databricks · Desafio 1
 
 > **In English.** First challenge of a DIO series on Azure Databricks. I set up an Azure Data Factory with a small test pipeline, an Azure Monitor alert, a portal dashboard and two cost budgets, all described as ARM templates and deployed with Azure CLI scripts that run in Cloud Shell. My subscription is an Azure free trial (about US$ 200 of credit for 30 days, with a spending limit), so the project was designed to cost a few cents of that credit, with strict naming, tagging, budgets and same-day cleanup kept as good practice for when the account becomes Pay-As-You-Go.
